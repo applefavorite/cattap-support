@@ -251,6 +251,57 @@ Think of it as four waves. Each wave added a tool, and the tool opened a questio
 
 ---
 
+## Addendum A — Labeling neurons at single-cell resolution (one neuron, one label)
+
+**Key point: three strategies give "one neuron, one label." In the vagal ganglion this has been done by barcoding and by sparse/clonal labeling, but not yet by a multicolor (Brainbow) map.**
+
+| Strategy | How one neuron is told apart | One color enough? |
+|---|---|---|
+| Multicolor (Brainbow) | each neighbor a different color | No — needs many colors |
+| Sparse labeling | only a few neurons labeled, so each is isolated | Yes |
+| Molecular barcoding | each neuron gets a unique RNA sequence | N/A — read by sequencing |
+
+- **Brainbow** (Livet 2007): Cre/lox stochastic choice among fluorescent proteins → ~90 colors; first method to uniquely tag many adjacent neurons. [DOI](https://doi.org/10.1038/nature06293) Fly version: Hampel 2011. [DOI](https://doi.org/10.1038/nmeth.1566)
+- **Sparse labeling + reconstruction**: dilute virus / low-dose tamoxifen / *thy1-GFP-M* isolates single cells (Silvestri 2013, [DOI](https://doi.org/10.3791/50696)); scaled to 1,741 fully reconstructed single neurons (Peng 2021, [DOI](https://doi.org/10.1038/s41586-021-03941-1)).
+- **Barcoding**: MAPseq gives each neuron a unique RNA barcode read by sequencing (Kebschull 2016, [DOI](https://doi.org/10.1016/j.neuron.2016.07.036); commentary [DOI](https://doi.org/10.1016/j.neuron.2016.08.029)).
+- **In the vagal system specifically**: Projection-seq barcodes single VSNs (Zhao 2022, [DOI](https://doi.org/10.1038/s41586-022-04515-5)); clonal labeling showed one motor neuron reaches heart + lung (Veerakumar 2022, [DOI](https://doi.org/10.1038/s41586-022-04760-8)). A Brainbow-style multicolor map of the vagal ganglion — each neuron and its two organ branches a different color — has **not** been published. That is what a Q2 branch-specific experiment would need.
+
+## Addendum B — Does virus injected into one organ spread to neighbors?
+
+**Key point: yes, some spread is possible. The biggest risk is physical spillover onto adjacent thoracic organs (heart, esophagus, thymus), not blood. Blood-borne virus mostly ends up in the liver, and only labels other-organ neurons efficiently with systemic capsids.**
+
+| Route | Where it goes | Main risk |
+|---|---|---|
+| Local physical spillover | heart, esophagus, thymus, diaphragm (next to lung) | classic vagal-tracing confound: "lung" afferents also look cardiac |
+| Vascular/lymphatic → blood | liver first (AAV8/9), then spleen, systemic | off-target local-cell transduction (esp. liver) |
+| Axonal transport | nodose → brainstem (intended) | carries any leaked label up too |
+
+Field evidence: Zhao 2022 verified barcode/virus **leakage was minimal** with retrograde AAV, and spillover shows up as neighbor-organ (border) labeling; lumen-delivered virus did not cover bronchial walls, bounding spread. [DOI](https://doi.org/10.1038/s41586-022-04515-5) Bassi 2022 used a vagal-afferent-selective retrograde AAV injected into single or paired organs. [DOI](https://doi.org/10.1002/cne.25398)
+
+Controls: image neighbors + liver for stray signal; co-inject a visible dye; use small volume / slow injection; pick a retrograde serotype (avoid AAV9/PHP.eB if worried about systemic leak); use intersectional virus × Cre; use liver as a leak readout. **No study quantifies exact lung→heart leak — verify empirically.**
+
+## Addendum C — How many vagal sensory neurons, and how many per organ?
+
+**Key point: ~2,300 vagal sensory neurons per side in mice. A validated per-organ absolute count does NOT exist — the best data are relative proportions, biased by labeling efficiency.**
+
+- **Total: ~2,300 per side** in mice (Prescott & Liberles 2022). [DOI](https://doi.org/10.1016/j.neuron.2021.12.020) Caveat: adult mice have a fused nodose–petrosal–jugular superganglion, so counts depend on how it is delimited.
+
+Relative per-organ split from Zhao 2022 Projection-seq (3,539 single-barcode nodose VSNs, **pooled across mice**, only ~30% of VSNs captured, efficiency-biased): [DOI](https://doi.org/10.1038/s41586-022-04515-5)
+
+| Organ | Single-barcode VSNs | Share of labeled pool |
+|---|---|---|
+| Stomach | 1,166 | 32.9% |
+| Lung | 855 | 24.2% |
+| Esophagus | 595 | 16.8% |
+| Pancreas | 356 | 10.1% |
+| Colon | 280 | 7.9% |
+| Heart | 177 | 5.0% |
+| Duodenum | 110 | 3.1% |
+
+These are **not** absolute per-side counts (partial capture; efficiency bias; pooled; jugular and many organs excluded). Ranking is the usable message: **gut (mostly stomach) > lung > esophagus ≫ heart ≈ duodenum.**
+
+Absolute counts exist only for a few narrow types: airway stretch receptors ~90; throat P2RY1 neurons ~100; ~10–160 neurons per transcriptomic type (Prescott 2020, [DOI](https://doi.org/10.1016/j.cell.2020.03.004); Prescott & Liberles 2022).
+
 ## References (all via PubMed; DOIs linked)
 
 1. Chen et al. 2006, *Neuron* — Runx1 determines nociceptor phenotype. [DOI](https://doi.org/10.1016/j.neuron.2005.10.036)
@@ -294,5 +345,11 @@ Think of it as four waves. Each wave added a tool, and the tool opened a questio
 39. Lampert et al. 2026, *Pain* — integrative view of human nociceptor diversity (review). [DOI](https://doi.org/10.1097/j.pain.0000000000004079)
 40. Sun et al. 2026, *Exp Mol Med* — gut-bladder dichotomizing neurons, 5-HT3a. [DOI](https://doi.org/10.1038/s12276-026-01720-4)
 41. Liu et al. 2026, *Nature* — vagal blood-volume receptors (PIEZO2). [DOI](https://doi.org/10.1038/s41586-025-10010-4)
+42. Livet et al. 2007, *Nature* — Brainbow combinatorial fluorescent labeling. [DOI](https://doi.org/10.1038/nature06293)
+43. Hampel et al. 2011, *Nat Methods* — Drosophila Brainbow. [DOI](https://doi.org/10.1038/nmeth.1566)
+44. Silvestri et al. 2013, *J Vis Exp* — confocal light-sheet imaging of sparse whole-brain labeling. [DOI](https://doi.org/10.3791/50696)
+45. Kebschull et al. 2016, *Neuron* — MAPseq single-neuron projection barcoding. [DOI](https://doi.org/10.1016/j.neuron.2016.07.036); commentary Yonehara & Roska 2016 [DOI](https://doi.org/10.1016/j.neuron.2016.08.029)
+46. Peng et al. 2021, *Nature* — morphological diversity of single neurons (sparse labeling + reconstruction). [DOI](https://doi.org/10.1038/s41586-021-03941-1)
+47. Bassi et al. 2022, *J Comp Neurol* — vagal afferent projections from different organs to the NTS (retrograde AAV). [DOI](https://doi.org/10.1002/cne.25398)
 
 *Attribution: the content above is drawn from articles retrieved via PubMed; cite PubMed and the DOIs when reusing.*
