@@ -8,6 +8,46 @@
 
 ---
 
+## Executive summary: in vitro vs in vivo tools (and what they've shown)
+
+**For Q2 (branch-specific transcription/protein): the chip tests the *mechanism* (can different local conditions drive different local molecules); in vivo tests the *reality* (do the true peripheral and central branches differ). Use both — neither alone suffices.**
+
+### In vitro vs in vivo, side by side
+
+| Axis | In vitro (compartmented chip) | In vivo (targeted + dissected terminals) |
+|---|---|---|
+| Impose a different condition on each branch | **Yes, directly** (left vs right chamber) | Only indirectly (manipulate one organ) |
+| Single-neuron resolution | Yes (sparse plating) | No — population-level; add sparse labeling |
+| Real peripheral/central branch identity | **Lost** (dissociation) | **Preserved** |
+| Compare two distant organs | Hard (no organ identity in culture) | Possible but low yield (sparse terminals) |
+| Transcription readout | axonal RNA-seq / ribosome profiling | axon-TRAP-RiboTag; Projection-seq; spatial omics |
+| Protein readout | axonal-fraction MS / dynamic SILAC | surface / Split-TurboID → MS |
+| Main artifact | chamber cross-contamination | contamination from surrounding cells |
+| Two-branch comparison done? | **No** (only soma-vs-axon) | **No** (only peripheral-vs-central) |
+
+### What these tools have actually been used to study, and the conclusions
+
+| Tool | Study | Topic | Main conclusion |
+|---|---|---|---|
+| Microfluidic chip | Taylor 2005 [DOI](https://doi.org/10.1038/nmeth777) | axon injury/regeneration/transport; axon isolation | *Syp* mRNA localizes to axons, not *Camk2a*; enables pure axonal biochemistry |
+| Chip + microarray | Taylor 2009 [DOI](https://doi.org/10.1523/JNEUROSCI.6130-08.2009) | CNS axonal mRNA, uninjured vs regenerating | CNS axons hold >300 mRNAs and translate locally; injury reshapes the axonal pool |
+| Chip + RNA-seq (Axon-seq) | Nijssen 2018 [DOI](https://doi.org/10.1016/j.stemcr.2018.11.005) | motor-axon transcriptome in ALS | axon transcriptome distinct/smaller; energy + ribogenesis + TF mRNAs; 121 ALS-dysregulated transcripts |
+| Chip co-culture (NMJ) | Zahavi 2015 [DOI](https://doi.org/10.1242/jcs.167544) | GDNF spatial action; degeneration | GDNF grows axons locally, aids soma survival; dying-back degeneration |
+| Compartment TRAP | Segal lab 2025 (preprint) [DOI](https://doi.org/10.1101/2025.02.28.640799) | peripheral vs central branch identity | the two branches translate different mRNAs; RBPs SFPQ/SRSF10 sort them |
+| axon-TRAP-RiboTag (in vivo) | Shigeoka 2016 [DOI](https://doi.org/10.1016/j.cell.2016.05.029) | visual-circuit wiring | axonal translatome is dynamic across development; adult axons tied to survival/neurodegeneration |
+| RiboTag (in vivo) | Sanz 2009 [DOI](https://doi.org/10.1073/pnas.0907143106) | method: cell-type translatome | HA-ribosome pulldown isolates cell-type mRNA in vivo |
+| in vivo iBioID | Spence/Uezu 2019 [DOI](https://doi.org/10.1038/s41467-019-08288-w) | nascent synapse proteome | found 60 synaptic proteins incl. CARMIL3 (spine maturation/AMPAR) |
+| in vivo surface/Split-TurboID | Takano & Soderling 2021 [DOI](https://doi.org/10.1016/j.neures.2021.05.002) | tripartite synapse proteome | resolves synaptic-cleft/surface proteome in vivo |
+| Projection-seq (in vivo) | Zhao 2022 [DOI](https://doi.org/10.1038/s41586-022-04515-5) | vagal interoceptive coding | organ/layer/modality 3D code; dual-organ neurons at borders; NTS convergence |
+| in vivo NTS imaging | Ran 2022 [DOI](https://doi.org/10.1038/s41586-022-05139-5) | brainstem map of visceral sensation | NTS neurons organ-tuned, topographic by body position; inhibition sharpens |
+| genetically-guided afferents | Williams 2016 [DOI](https://doi.org/10.1016/j.cell.2016.05.011) | gut stretch vs nutrient sensing | distinct GPR65/GLP1R subtypes; intestinal mechanoreceptors drive feeding |
+
+**Pattern:** chips were used mostly for **axon injury/regeneration, ALS, and local-translation biology** (soma-vs-axon); the in vivo translatome/proteome tools were built for **circuit wiring and synapse composition**, then extended to **visceral/vagal organ coding**. None has done the two-organ-branch comparison — that is your open question.
+
+*(Details and the full method design are in sections M-C, M-D and M-E below.)*
+
+---
+
 ## 0. Background primer (so the rest reads cleanly)
 
 - **Two sensory routes to the brain from the viscera.** The **vagus** (cranial nerve X) carries visceral afferents whose cell bodies sit in the **nodose** (placode-derived) and **jugular** (neural-crest-derived) ganglia; they enter the brainstem. The **spinal** route uses **dorsal root ganglion (DRG)** neurons entering the spinal cord. Pelvic organs (bladder, colon) use DRG; thoracic/abdominal viscera (lung, heart, stomach, gut) use mostly vagal.
