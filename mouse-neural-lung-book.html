@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mouse Nervous System and the Lung — A Detailed Introduction</title>
+<meta name="claude:search" content="A detailed but plain-language book on the mouse nervous system, built around the lung as the worked example. It covers neuron distribution and vagal/glossopharyngeal ganglia, molecular transduction (Piezo2, TRPV1/TRPA1, PNECs), action potentials and synaptic/neuropeptide transmission, the brainstem respiratory circuit (nTS, preBotzinger complex, RTN, pons, carotid body), motor and autonomic output including NANC transmission, airway smooth muscle signaling (M3/Gq and beta2/Gs), the neuro-immune axis and the inflammatory reflex, the whole CNS/PNS architecture, and modern methods (scRNA-seq, tissue clearing, rabies tracing, calcium imaging, optogenetics, chemogenetics). Like an illustrated graduate primer or review chapter with figures, data tables, and 35 cited references.">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 2rem 1.3rem 5rem;
+    color: #1a1a1a;
+    background: #fbfaf7;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { color: #e8e6e1; background: #16181c; }
+    a { color: #7fb0ff; }
+    figure, table { background: #1e2127 !important; }
+    th { background: #262a31 !important; }
+    .note, nav.toc, .keypoint-box { background: #22262d !important; }
+  }
+  h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 .4rem; }
+  h2 { font-size: 1.5rem; margin: 3rem 0 .6rem; border-bottom: 2px solid currentColor; padding-bottom: .3rem; }
+  h3 { font-size: 1.17rem; margin: 1.7rem 0 .4rem; }
+  h4 { font-size: 1.02rem; margin: 1.1rem 0 .2rem; font-variant: small-caps; letter-spacing:.02em;}
+  .sub { font-style: italic; opacity: .8; margin-top: 0; }
+  .lead { font-size: 1.05rem; }
+  p, li { font-size: 1.02rem; }
+  .keypoint-box {
+    border-left: 4px solid currentColor;
+    background: rgba(128,128,128,.07);
+    padding: .5rem 1rem;
+    margin: 1rem 0 1.3rem;
+  }
+  .keypoint-box strong { font-variant: small-caps; }
+  figure {
+    margin: 1.8rem 0;
+    padding: 1.1rem;
+    background: #fff;
+    border: 1px solid rgba(128,128,128,.3);
+    border-radius: 8px;
+  }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: .92rem; font-style: italic; opacity: .85; margin-top: .7rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1.3rem 0; font-size: .9rem; background: #fff; }
+  caption { text-align: left; font-weight: bold; font-size: .95rem; margin-bottom: .4rem; }
+  th, td { border: 1px solid rgba(128,128,128,.4); padding: .45rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #f0ece3; }
+  nav.toc { background: rgba(128,128,128,.08); border-radius: 8px; padding: 1rem 1.3rem; margin: 1.5rem 0; }
+  nav.toc ol { margin: .3rem 0; padding-left: 1.4rem; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  .note { background: #f0ece3; border-radius: 6px; padding: .8rem 1rem; font-size: .9rem; margin: 1.2rem 0; }
+  sup a { text-decoration: none; font-weight: bold; }
+  .refs { font-size: .86rem; line-height: 1.5; }
+  .refs li { margin-bottom: .55rem; }
+  hr { border: none; border-top: 1px solid rgba(128,128,128,.3); margin: 2rem 0; }
+  code { background: rgba(128,128,128,.14); padding: 0 .25em; border-radius: 3px; font-size: .92em; }
+</style>
+</head>
+<body>
+
+<h1>The Mouse Nervous System and the Lung</h1>
+<p class="sub">A detailed introduction for a scientist new to neuroscience</p>
+
+<p class="lead">This book explains how the mouse nervous system works, end to end, using the <strong>lung</strong> as the worked example. The lung is the best place to learn this material, because the airway is where molecular sensing, brainstem circuits, autonomic output, and immune control have all been mapped in the same organ, in the same animal, with modern genetic tools. By the end you should be able to trace one full control loop at the level of named cell types, named molecules, and named signaling steps: a stimulus in the lung becomes an electrical signal, travels to the brainstem, is processed, and returns as a command that changes airway muscle, mucus, and immune tone.</p>
+
+<div class="note">
+<strong>How this is written.</strong> Plain language, short sentences, key point first, then mechanism. It is written for a working life scientist, so it does not avoid molecular and immunological detail. Every specific empirical claim carries a reference number; the 35 full citations with links are at the end. Facts and citations were drawn from peer-reviewed articles retrieved from <strong>PubMed</strong>. Standard physiology (ion gradients, conduction speeds, G-protein cascades) is stated as textbook background and labeled as such; where a claim rests on a specific mouse study, that study is cited so you can read the primary source.
+</div>
+
+<nav class="toc" aria-label="Table of contents">
+<strong>Contents</strong>
+<ol>
+  <li><a href="#distribution">How the nervous system is laid out</a></li>
+  <li><a href="#sensing">How tissues sense and collect signals</a></li>
+  <li><a href="#transfer">How signals travel along nerves</a></li>
+  <li><a href="#processing">How the brain processes the signal</a></li>
+  <li><a href="#output">How the brain sends the processed signal out</a></li>
+  <li><a href="#response">How the output reaches tissue, and how tissue responds</a></li>
+  <li><a href="#structure">The whole structure: brain and periphery together</a></li>
+  <li><a href="#methods">Methods and technology used to study this</a></li>
+  <li><a href="#refs">References</a></li>
+</ol>
+</nav>
+
+<!-- ============================================================= -->
+<h2 id="distribution">1. How the nervous system is laid out</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> The nervous system splits into a central part (brain + spinal cord) and a peripheral part (all other nerves). The lung is reached mainly by the vagus nerve, whose sensory cell bodies sit in two ganglia of different embryonic origin. A second cranial nerve, the glossopharyngeal, handles the carotid body and upper airway. Sympathetic supply comes from the chest spinal cord.</div>
+
+<p>Think of the nervous system as the body's wiring and compute system combined. It has two large divisions. The <strong>central nervous system (CNS)</strong> is the brain and spinal cord: the compute and command center. The <strong>peripheral nervous system (PNS)</strong> is every nerve outside the CNS, reaching skin, muscle, and viscera. These are not two machines; they are one continuous circuit. A single sensory neuron can have its cell body in the periphery and send one unbroken axon into the CNS. For the lung, this matters: airway sensing is largely done by neurons whose axon runs from the airway wall all the way to the brainstem in one cable, with the cell body parked in a ganglion near the skull.</p>
+
+<h3>The neuron, and the cells that support it</h3>
+
+<p>A <strong>neuron</strong> has a <strong>cell body</strong> (soma, holding the nucleus), <strong>dendrites</strong> (branches that receive input), and an <strong>axon</strong> (the output wire). Neurons are vastly outnumbered in function by <strong>glia</strong>, the support cells: <strong>astrocytes</strong> (metabolic and ion support, synapse regulation), <strong>oligodendrocytes</strong> (make myelin insulation in the CNS), <strong>microglia</strong> (resident immune cells of the brain, which you as an immunologist will recognize as yolk-sac&ndash;derived macrophage-lineage cells), and in the periphery <strong>Schwann cells</strong> (make myelin on peripheral axons). The mouse brain contains on the order of 70 million neurons, far fewer than the ~86 billion in humans, which is one practical reason the mouse is a tractable whole-brain model.<sup><a href="#r-herc">15</a></sup> Scale is not the only difference, but the basic cellular plan is shared.</p>
+
+<h3>Central nervous system: the stack</h3>
+
+<p>The CNS is organized roughly from automatic (bottom) to flexible (top): <strong>spinal cord</strong>, <strong>brainstem</strong> (medulla, pons, midbrain), <strong>cerebellum</strong>, <strong>hypothalamus</strong>, <strong>thalamus</strong>, and <strong>cerebral cortex</strong>. For the lung, the critical level is the <strong>medulla</strong>, the lowest brainstem segment, which runs breathing, heart rate, blood pressure, swallowing, and coughing without conscious effort. It holds the nuclei we will meet in Chapters 4 and 5. The spinal cord matters for two lung jobs: it carries the <strong>phrenic</strong> motor output from the upper cervical cord to the diaphragm, and it is the exit point for <strong>sympathetic</strong> nerves from the chest segments.</p>
+
+<h3>Peripheral nervous system: somatic and autonomic</h3>
+
+<p>The PNS has a <strong>somatic</strong> half (skin and skeletal muscle; voluntary movement and conscious touch) and an <strong>autonomic</strong> half (the involuntary control of organs). The autonomic half is the one that governs the lung, and it has two opposing branches plus a third that we will set aside:</p>
+<ul>
+<li><strong>Parasympathetic</strong> ("rest and digest"). For the lung, its cable is the <strong>vagus nerve</strong> (cranial nerve X), which leaves the medulla, descends the neck, and spreads through the chest. It drives airway narrowing and mucus.</li>
+<li><strong>Sympathetic</strong> ("fight or flight"). Preganglionic neurons leave the thoracic spinal cord, synapse in the paravertebral <strong>sympathetic chain</strong>, and postganglionic fibers reach the chest organs. It generally opens airways, but, as we will see, its direct wiring onto airway muscle is sparse in the mouse.</li>
+<li><strong>Enteric</strong> nervous system — the gut's semi-autonomous network. Mentioned only for completeness; not central to the lung.</li>
+</ul>
+
+<p>The vagus is the star of lung neuroscience, and one fact reshapes how you should picture it: most of its fibers are <strong>sensory (afferent)</strong>, carrying information up to the brain, not commands down.<sup><a href="#r-mazzone">23</a>,<a href="#r-prescott">6</a></sup> So the dominant lung&ndash;brain traffic is the lung <em>reporting</em> to the brain.</p>
+
+<h4>The vagal ganglia: two origins, two personalities</h4>
+
+<p>The cell bodies of the vagal sensory neurons sit in two small ganglia just below the skull. They differ by embryonic origin, and that origin predicts their function. The <strong>nodose ganglion</strong> (inferior vagal ganglion) is <strong>placode</strong>-derived; the <strong>jugular ganglion</strong> (superior) is <strong>neural-crest</strong>-derived. A single-cell RNA-sequencing atlas showed this is not a trivial distinction: jugular neurons resemble somatosensory spinal (dorsal root ganglion) neurons, including C-low-threshold mechanoreceptors, A-low-threshold mechanoreceptors, Aδ-nociceptors, and cold/mechano-heat C-nociceptors, whereas the nodose ganglion holds ~18 distinct neuron types specialized for monitoring the internal state of the body, including candidate chemoreceptors, baroreceptors, and stretch/volume mechanoreceptors.<sup><a href="#r-kupari">3</a></sup> In other words, the jugular is "somatosensory-like" (danger and touch), the nodose is "interoceptive" (internal housekeeping). The lung is innervated by both, which is why it has both protective-irritant and homeostatic sensing.</p>
+
+<h4>The glossopharyngeal nerve: a second airway line</h4>
+
+<p>The lung story is mostly vagal, but a second cranial nerve matters for the airway. The <strong>glossopharyngeal nerve</strong> (cranial nerve IX), with cell bodies in the <strong>petrosal ganglion</strong>, carries signals from the <strong>carotid body</strong> (the main blood-oxygen sensor; Chapter 4) and from the upper airway/nasopharynx. A 2023 study found a specific population of petrosal neurons marked by <strong>GABRA1</strong> that detect the prostaglandin <strong>PGE2</strong> via the <strong>EP3</strong> receptor and are required for influenza-induced sickness behavior in mice; this is a primary airway-to-brain sensory pathway for a respiratory infection.<sup><a href="#r-bin">35</a></sup> Keep this in mind: "airway innervation" is not only the vagus.</p>
+
+<figure>
+<svg viewBox="0 0 780 380" role="img" aria-label="Layout of the mouse nervous system: central nervous system with brain and spinal cord on the left, connected to the lung by the vagus nerve carrying sensory signals up and parasympathetic commands down, the glossopharyngeal nerve from the carotid body, and sympathetic nerves from the spinal cord.">
+  <rect x="25" y="25" width="150" height="330" rx="10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="100" y="47" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">CENTRAL (CNS)</text>
+  <ellipse cx="100" cy="92" rx="55" ry="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="100" y="89" text-anchor="middle" font-size="11" fill="currentColor">Brain</text>
+  <text x="100" y="104" text-anchor="middle" font-size="9" fill="currentColor">cortex, hypothalamus</text>
+  <rect x="73" y="125" width="54" height="34" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <text x="100" y="146" text-anchor="middle" font-size="10" fill="currentColor">Medulla</text>
+  <rect x="87" y="162" width="26" height="170" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="100" y="348" text-anchor="middle" font-size="9" fill="currentColor">Spinal cord</text>
+  <!-- Lung -->
+  <path d="M580 130 q-42 10 -42 72 q0 56 42 72 q5 -72 5 -144 z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M600 130 q42 10 42 72 q0 56 -42 72 q-5 -72 -5 -144 z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="590" y1="118" x2="590" y2="145" stroke="currentColor" stroke-width="1.5"/>
+  <text x="590" y="312" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">LUNG</text>
+  <!-- vagus afferent + efferent -->
+  <circle cx="205" cy="150" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="205" y="128" text-anchor="middle" font-size="8" fill="currentColor">nodose /</text>
+  <text x="205" y="138" text-anchor="middle" font-size="8" fill="currentColor">jugular</text>
+  <line x1="214" y1="148" x2="538" y2="165" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="538" y1="182" x2="135" y2="152" stroke="#c0392b" stroke-width="2" marker-end="url(#arR)"/>
+  <text x="330" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Vagus (CN X)</text>
+  <text x="330" y="178" text-anchor="middle" font-size="9" fill="currentColor">sensory up (black) &middot; parasympathetic down (red)</text>
+  <!-- glossopharyngeal -->
+  <circle cx="205" cy="215" r="8" fill="none" stroke="#7a5c00" stroke-width="1.5"/>
+  <text x="205" y="236" text-anchor="middle" font-size="8" fill="currentColor">petrosal</text>
+  <line x1="213" y1="214" x2="538" y2="210" stroke="#b8860b" stroke-width="1.8" marker-end="url(#arG)"/>
+  <text x="360" y="205" text-anchor="middle" font-size="9" fill="currentColor">Glossopharyngeal (CN IX): carotid body, upper airway</text>
+  <!-- sympathetic -->
+  <line x1="113" y1="270" x2="300" y2="270" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="300" cy="270" r="9" fill="none" stroke="#2874a6" stroke-width="1.5"/>
+  <text x="300" y="292" text-anchor="middle" font-size="8" fill="currentColor">sympathetic chain</text>
+  <line x1="309" y1="268" x2="538" y2="235" stroke="#2874a6" stroke-width="2" marker-end="url(#arB)"/>
+  <text x="430" y="258" text-anchor="middle" font-size="9" fill="currentColor">sympathetic (blue)</text>
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="currentColor"/></marker>
+    <marker id="arR" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#c0392b"/></marker>
+    <marker id="arB" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#2874a6"/></marker>
+    <marker id="arG" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#b8860b"/></marker>
+  </defs>
+</svg>
+<figcaption><strong>Figure 1.</strong> The wiring between the CNS and the lung. The vagus (CN X) dominates, carrying sensory signals up (cell bodies in the nodose and jugular ganglia) and parasympathetic commands down. The glossopharyngeal nerve (CN IX, petrosal ganglion) adds carotid-body and upper-airway sensing. Sympathetic fibers run from the thoracic cord via the sympathetic chain.</figcaption>
+</figure>
+
+<table>
+<caption>Table 1. Nerve routes between the mouse CNS and the lung/airway.</caption>
+<thead>
+<tr><th>Route</th><th>Nerve</th><th>Direction</th><th>Cell bodies / relay</th><th>Main role</th><th>Ref</th></tr>
+</thead>
+<tbody>
+<tr><td>Vagal sensory</td><td>Vagus (X)</td><td>Lung &rarr; medulla</td><td>Nodose (placode), jugular (neural crest)</td><td>Stretch, irritant, chemical sensing</td><td>3, 23</td></tr>
+<tr><td>Vagal parasympathetic</td><td>Vagus (X)</td><td>Medulla &rarr; lung</td><td>Brainstem &rarr; airway ganglia</td><td>Constriction, mucus, NANC relaxation</td><td>32</td></tr>
+<tr><td>Glossopharyngeal sensory</td><td>CN IX</td><td>Carotid body / upper airway &rarr; medulla</td><td>Petrosal ganglion</td><td>O&#8322; sensing; infection/PGE2 sensing</td><td>30, 35</td></tr>
+<tr><td>Sympathetic</td><td>Spinal / chain</td><td>Cord &rarr; chest organs</td><td>Thoracic cord &rarr; sympathetic chain</td><td>Glands/vessels; sparse on airway muscle</td><td>32</td></tr>
+<tr><td>Phrenic motor</td><td>Phrenic</td><td>Cervical cord &rarr; diaphragm</td><td>Phrenic motor neurons</td><td>Drives the breathing pump</td><td>9</td></tr>
+</tbody>
+</table>
+
+<p>One organizing principle ties this together. Vagal sensory neurons encode three features of a visceral signal in separate, independent dimensions: <em>which organ</em> the signal comes from, <em>which tissue layer</em> of that organ the ending sits in (surface vs deep, along a lumen&ndash;serosa axis), and <em>what kind of stimulus</em> it is. These three coding axes combine to specify many parallel labeled lines, which is how a modest set of cell types reports precisely on the whole interior of the body.<sup><a href="#r-zhao">13</a></sup> The lung occupies specific coordinates in that map, and the rest of this book is one tour through those coordinates.</p>
+
+<!-- ============================================================= -->
+<h2 id="sensing">2. How tissues sense and collect signals</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> Sensing means turning a physical or chemical event into an electrical signal in a neuron (transduction). The lung uses mechanosensors (Piezo2 for stretch), nociceptor chemosensors (TRPV1, TRPA1, acid/ATP sensors), and a layer of specialized epithelial sentinel cells (PNECs/NEBs) that chemically relay to nerves and immune cells. Different molecules define functionally different afferent subtypes.</div>
+
+<p>Nothing travels until a sensor converts a stimulus into membrane voltage. This is <strong>transduction</strong>. In the lung it is performed by the bare peripheral endings of vagal (and some glossopharyngeal) sensory neurons woven through the airway wall and alveoli, and by specialized epithelial cells that sit between the lumen and those nerve endings. The comprehensive reference for airway afferent biology is the Mazzone &amp; Undem review, which organizes these afferents by embryonic origin, neurochemistry, conduction, and function.<sup><a href="#r-mazzone">23</a></sup></p>
+
+<h3>Mechanosensing: feeling the breath</h3>
+
+<p>Every breath stretches airway and lung tissue, and dedicated mechanoreceptors read that stretch. The key transduction molecule is <strong>Piezo2</strong>, a mechanically gated cation channel: physical tension in the membrane opens the pore directly, admitting cations and depolarizing the ending. When Piezo2 was deleted from sensory neurons in mice, newborns developed lethal respiratory distress, and adults lost the <strong>Hering&ndash;Breuer inflation reflex</strong> (the reflex that terminates inspiration when the lung is adequately inflated), showed reduced neuronal responses to lung inflation, and breathed with larger tidal volumes. The same phenotype appeared when Piezo2 was removed specifically from the nodose ganglion.<sup><a href="#r-nono">2</a></sup> Piezo2 is thus the principal airway stretch transducer.</p>
+
+<p>Classical physiology had already split airway mechanoreceptors into two functional classes, and the molecular era is now mapping cell types onto them. <strong>Slowly adapting receptors (SARs)</strong> are myelinated endings associated with airway smooth muscle that fire throughout inflation and drive the Hering&ndash;Breuer reflex. <strong>Rapidly adapting receptors (RARs)</strong> are myelinated endings that fire to dynamic changes, lung deflation, and irritants, and drive reflex hyperpnea and cough.<sup><a href="#r-mazzone">23</a></sup> Genetic dissection has found tiny, functionally opposite populations within this space. Two vagal lung populations, <strong>P2ry1</strong> and <strong>Npy2r</strong> (each only a few hundred neurons), exert powerful and opposing effects on breathing: P2ry1 neurons are largely fast, myelinated A fibers that contact neuroepithelial bodies and, when optogenetically activated, silence breathing in expiration (apnea); Npy2r neurons are largely slow, unmyelinated C fibers that, when activated, cause rapid shallow breathing.<sup><a href="#r-chang">1</a></sup> This is the clearest demonstration that "the stretch sense" is actually several genetically distinct labeled lines with different jobs.</p>
+
+<h3>Nociception: detecting irritants and danger</h3>
+
+<p>The lung must also detect threats: acids, smoke, reactive chemicals, cold, and inflammatory mediators. This is the job of <strong>nociceptors</strong>, mostly unmyelinated C fibers (and some Aδ), defined molecularly by the tetrodotoxin-resistant sodium channel <strong>Nav1.8</strong> and by a set of transduction channels you will recognize from sensory biology:</p>
+<ul>
+<li><strong>TRPV1</strong> — opened by capsaicin, noxious heat, and protons (acid); the canonical nociceptor channel.</li>
+<li><strong>TRPA1</strong> — opened by reactive electrophiles (acrolein in smoke, allyl isothiocyanate/mustard oil) and implicated in cold and oxidative-stress sensing.</li>
+<li><strong>Acid-sensing and purinergic channels</strong> — ASICs (protons) and P2X receptors (extracellular ATP released from stressed/damaged epithelium).<sup><a href="#r-mazzone">23</a></sup></li>
+</ul>
+<p>Functionally, these neurons drive cough, reflex bronchoconstriction, and local neuropeptide release. Their causal role in disease is striking. Silencing Nav1.8+ sensory neurons (genetic ablation, or the charged channel blocker QX-314 entering through large-pore channels) substantially reduced ovalbumin- and house-dust-mite-induced airway inflammation and bronchial hyperresponsiveness in mice.<sup><a href="#r-talbot">4</a></sup> And a defined population of TRPV1+ vagal neurons expressing the lysophospholipid receptor <strong>S1PR3</strong> was shown to be required for asthmatic airway hyperreactivity: ablating or silencing it abolished the hyperreactive bronchoconstriction even with full-blown lung inflammation present, and an S1PR3 agonist alone could trigger bronchoconstriction without any allergic sensitization.<sup><a href="#r-trank">14</a></sup> The symptom can be dissociated from the inflammation, and the nerves carry it.</p>
+
+<h3>Sentinel cells: the airway's chemical detectors</h3>
+
+<p>Nerve endings do not act alone. The airway epithelium contains rare specialized cells that sense luminal conditions and relay to nerves and immune cells. <strong>Pulmonary neuroendocrine cells (PNECs)</strong> are innervated epithelial cells that cluster, especially at airway branch points, into <strong>neuroepithelial bodies (NEBs)</strong>. On stimulation they release the peptide <strong>CGRP</strong> (calcitonin gene-related peptide), which activates group 2 innate lymphoid cells (ILC2s), and the neurotransmitter <strong>GABA</strong>, which drives goblet-cell mucus. In <em>Ascl1</em>-mutant mice lacking PNECs, the mucosal type 2 asthma response was severely blunted, and instilling CGRP + GABA restored both the immune and goblet responses; human asthmatic lungs show increased PNECs.<sup><a href="#r-sui">5</a></sup> A separate study showed PNECs use <strong>Robo</strong> receptors to cluster into these sensory organoids; when clustering fails, PNECs over-release neuropeptides on air exposure, driving excess immune infiltration and irreversible alveolar remodeling.<sup><a href="#r-branch">16</a></sup> PNECs are, in effect, an epithelial sensor arm of the nervous system.</p>
+
+<figure>
+<svg viewBox="0 0 780 340" role="img" aria-label="Airway wall sensing. A stretch sensor using Piezo2, a nociceptor using TRPV1 TRPA1 Nav1.8 and S1PR3, and a pulmonary neuroendocrine cell releasing CGRP and GABA all feed vagal sensory fibers heading to the brainstem; a glossopharyngeal ending detects PGE2 via EP3.">
+  <rect x="20" y="18" width="740" height="66" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="390" y="54" text-anchor="middle" font-size="12" fill="currentColor" font-style="italic">Airway lumen (air, irritants, pathogens)</text>
+  <line x1="20" y1="90" x2="760" y2="90" stroke="currentColor" stroke-width="2"/>
+  <text x="24" y="106" font-size="9" fill="currentColor">epithelium</text>
+  <!-- stretch -->
+  <line x1="130" y1="90" x2="130" y2="175" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="130" cy="175" r="5" fill="currentColor"/>
+  <text x="130" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Stretch</text>
+  <text x="130" y="214" text-anchor="middle" font-size="9" fill="currentColor">Piezo2 (SAR/RAR)</text>
+  <!-- nociceptor -->
+  <line x1="300" y1="90" x2="300" y2="175" stroke="#c0392b" stroke-width="1.5"/>
+  <circle cx="300" cy="175" r="5" fill="#c0392b"/>
+  <text x="300" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Nociceptor (C/A&delta;)</text>
+  <text x="300" y="214" text-anchor="middle" font-size="9" fill="currentColor">TRPV1, TRPA1, Nav1.8, S1PR3</text>
+  <!-- PNEC -->
+  <ellipse cx="500" cy="74" rx="15" ry="21" fill="none" stroke="#2874a6" stroke-width="2"/>
+  <text x="500" y="78" text-anchor="middle" font-size="8" fill="currentColor">PNEC</text>
+  <line x1="500" y1="95" x2="500" y2="165" stroke="#2874a6" stroke-width="1.5"/>
+  <text x="520" y="135" font-size="9" fill="currentColor">CGRP, GABA</text>
+  <circle cx="500" cy="175" r="5" fill="#2874a6"/>
+  <text x="500" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">PNEC / NEB</text>
+  <text x="500" y="214" text-anchor="middle" font-size="9" fill="currentColor">epithelial sentinel</text>
+  <!-- glossopharyngeal infection -->
+  <line x1="650" y1="90" x2="650" y2="175" stroke="#b8860b" stroke-width="1.5"/>
+  <circle cx="650" cy="175" r="5" fill="#b8860b"/>
+  <text x="650" y="200" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">Infection (CN IX)</text>
+  <text x="650" y="214" text-anchor="middle" font-size="9" fill="currentColor">PGE2 &rarr; EP3</text>
+  <!-- converge -->
+  <line x1="130" y1="175" x2="560" y2="175" stroke="currentColor" stroke-width="2"/>
+  <line x1="300" y1="175" x2="560" y2="175" stroke="currentColor" stroke-width="2"/>
+  <line x1="560" y1="175" x2="560" y2="250" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar2)"/>
+  <line x1="650" y1="175" x2="690" y2="175" stroke="#b8860b" stroke-width="2"/>
+  <line x1="690" y1="175" x2="690" y2="250" stroke="#b8860b" stroke-width="2.5" marker-end="url(#ar2b)"/>
+  <text x="560" y="275" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">to brainstem (vagus)</text>
+  <text x="690" y="275" text-anchor="middle" font-size="9" fill="currentColor">CN IX</text>
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="4" refY="8" orient="auto"><polygon points="0 0, 8 0, 4 9" fill="currentColor"/></marker>
+    <marker id="ar2b" markerWidth="10" markerHeight="10" refX="4" refY="8" orient="auto"><polygon points="0 0, 8 0, 4 9" fill="#b8860b"/></marker>
+  </defs>
+</svg>
+<figcaption><strong>Figure 2.</strong> Lung sensing at the molecular level. Stretch (Piezo2), nociception (TRPV1/TRPA1/Nav1.8/S1PR3), and PNEC/NEB sentinel cells (CGRP, GABA) feed vagal afferents; a glossopharyngeal ending detects infection-associated PGE2 via EP3. Based on refs 1, 2, 4, 5, 14, 16, 23, 35.</figcaption>
+</figure>
+
+<table>
+<caption>Table 2. Major lung/airway sensory modalities, their molecular machinery, and function.</caption>
+<thead>
+<tr><th>Modality</th><th>Fiber / cell</th><th>Key molecules</th><th>Function / reflex</th><th>Ref</th></tr>
+</thead>
+<tbody>
+<tr><td>Inflation stretch (SAR)</td><td>Myelinated A</td><td>Piezo2</td><td>Hering&ndash;Breuer; sets breath depth</td><td>2, 23</td></tr>
+<tr><td>Dynamic/irritant (RAR)</td><td>Myelinated A (P2ry1 subset)</td><td>Piezo2; contacts NEBs</td><td>Hyperpnea; can silence breathing (apnea)</td><td>1, 23</td></tr>
+<tr><td>Nociception (C fiber)</td><td>Unmyelinated C (Npy2r subset)</td><td>TRPV1, TRPA1, Nav1.8, S1PR3, P2X, ASIC</td><td>Cough, bronchoconstriction, neuro-immune signaling</td><td>1, 4, 14, 23</td></tr>
+<tr><td>Chemical sentinel</td><td>PNEC / NEB (epithelial)</td><td>CGRP, GABA, serotonin; Robo</td><td>Amplifies type 2 immunity and mucus</td><td>5, 16</td></tr>
+<tr><td>Infection (upper airway)</td><td>Glossopharyngeal, petrosal GABRA1</td><td>PGE2 &rarr; EP3</td><td>Sickness behavior to respiratory virus</td><td>35</td></tr>
+<tr><td>Blood O&#8322; (carotid body)</td><td>Glossopharyngeal, glomus cells</td><td>Olfr78; lactate; O&#8322;-sensitive K&#8314; channels</td><td>Acute hypoxic ventilatory response</td><td>30</td></tr>
+</tbody>
+</table>
+
+<p>An honest caveat: for many of these genetically defined vagal types, the exact transduction molecule is still unknown, and the field knows the cell-type catalog better than it knows every sensing mechanism.<sup><a href="#r-prescott">6</a>,<a href="#r-mazzone">23</a></sup> This is an active frontier, not settled biology.</p>
+
+<!-- ============================================================= -->
+<h2 id="transfer">3. How signals travel along nerves</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> Within a neuron the signal is a self-regenerating electrical pulse (the action potential), coded by rate and timing, not amplitude. Myelin makes it fast. Between neurons the signal is chemical: fast neurotransmitters cross the synapse in under a millisecond, while co-released neuropeptides act slowly and diffusely. Which transmitter and which receptor determine whether the next cell is excited, inhibited, or modulated.</div>
+
+<h3>The resting membrane and the action potential</h3>
+
+<p>A resting neuron holds roughly &minus;65 to &minus;70 mV across its membrane, inside negative. This is set by ion gradients (high K&#8314; inside, high Na&#8314; and Ca&#2;&#8314; outside) built by the <strong>Na&#8314;/K&#8314;-ATPase</strong> pump and by selective resting K&#8314; permeability (the physics is captured qualitatively by the Nernst and Goldman relations). The membrane is studded with <strong>voltage-gated ion channels</strong>. When a stimulus depolarizes the ending past threshold, voltage-gated Na&#8314; channels open, Na&#8314; floods in, and the membrane briefly reverses to positive: the <strong>action potential</strong> (spike). Voltage-gated K&#8314; channels then open, K&#8314; leaves, and the voltage repolarizes. A refractory period follows while channels reset, which enforces one-way travel and caps the maximum firing rate. In sensory neurons the relevant Na&#8314; channels include <strong>Nav1.7, Nav1.8, and Nav1.9</strong>; Nav1.8 in particular marks the nociceptors from Chapter 2, which is why blocking or deleting it silences them.<sup><a href="#r-talbot">4</a></sup></p>
+
+<p>Two properties are worth internalizing. First, the spike is <strong>all-or-none</strong>: it fires at full amplitude or not at all, so stimulus intensity is encoded by firing <em>rate</em> and by the <em>population</em> and <em>timing</em> of spikes, never by spike size. Second, the spike is <strong>self-regenerating</strong>: each depolarized patch of membrane brings the next patch to threshold, so the signal is actively rebuilt at every step and does not decay over a long axon. This is why a single afferent can carry a lung signal intact all the way to the medulla.</p>
+
+<h3>Fast wires and slow wires</h3>
+
+<p>Conduction speed depends on axon diameter and on <strong>myelin</strong>, the insulating wrap made by Schwann cells in the periphery. Myelinated axons have bare gaps (<strong>nodes of Ranvier</strong>) where Na&#8314; channels cluster; the spike jumps node to node (<strong>saltatory conduction</strong>), which is far faster than continuous conduction along a bare membrane. Fibers are graded accordingly, and in the airway this maps directly onto function: the fast myelinated P2ry1 population versus the slow unmyelinated Npy2r population are a concrete example of fiber class predicting physiological role.<sup><a href="#r-chang">1</a>,<a href="#r-mazzone">23</a></sup></p>
+
+<table>
+<caption>Table 3. Nerve fiber classes and approximate conduction speeds (standard physiology textbook ranges, shown to illustrate the fast-vs-slow principle; not measured from a single mouse-lung study).</caption>
+<thead>
+<tr><th>Class</th><th>Myelin</th><th>Approx. diameter</th><th>Approx. speed</th><th>Airway correlate</th></tr>
+</thead>
+<tbody>
+<tr><td>A&beta;</td><td>Yes</td><td>~6&ndash;12 &micro;m</td><td>~30&ndash;70 m/s</td><td>Fast stretch (SARs)</td></tr>
+<tr><td>A&delta;</td><td>Yes (thin)</td><td>~1&ndash;5 &micro;m</td><td>~5&ndash;30 m/s</td><td>Fast irritant (RARs)</td></tr>
+<tr><td>C</td><td>No</td><td>~0.2&ndash;1.5 &micro;m</td><td>&lt; ~2 m/s</td><td>Chemical / nociceptive C fibers</td></tr>
+</tbody>
+</table>
+
+<h3>The synapse: electrical becomes chemical</h3>
+
+<p>Axons do not fuse with their targets. At the <strong>synapse</strong>, a spike arriving at the axon terminal opens voltage-gated <strong>Ca&#2;&#8314;</strong> channels; Ca&#2;&#8314; entry triggers fusion of neurotransmitter-filled vesicles, releasing transmitter into the cleft. Transmitter binds receptors on the next cell. Receptors come in two flavors with very different kinetics: <strong>ionotropic</strong> (ligand-gated ion channels; fast, millisecond) and <strong>metabotropic</strong> (G-protein-coupled; slower, seconds, and able to change the cell's internal state). The same transmitter can excite one cell and inhibit another depending on which receptor is present. This is where most computation and most pharmacology happen.</p>
+
+<p>For the lung loop, the transmitters to track are:</p>
+<ul>
+<li><strong>Glutamate</strong> — the fast excitatory transmitter vagal afferents use at their first central target (the nTS), acting on ionotropic AMPA/NMDA receptors.</li>
+<li><strong>Acetylcholine (ACh)</strong> — used twice in the output path: at autonomic ganglia (fast, nicotinic/ionotropic) and at the airway target (slow, muscarinic/metabotropic).</li>
+<li><strong>Noradrenaline</strong> — appears inside the brainstem allergen circuit (nTS Dbh+ neurons to the nucleus ambiguus) and as the sympathetic transmitter peripherally.<sup><a href="#r-su">7</a></sup></li>
+<li><strong>Neuropeptides</strong> — CGRP, substance P, VIP, NMU and others, co-released with classical transmitters. They act on metabotropic receptors, diffuse more widely ("volume transmission"), and are the main currency of nerve&ndash;immune crosstalk (Chapter 6).</li>
+</ul>
+<p>The headline for this chapter: a signal is <em>electrical within</em> a neuron and <em>chemical between</em> neurons, it travels without fading because every step is actively regenerated, and its meaning is set by the transmitter&ndash;receptor pairing at each handoff.</p>
+
+<figure>
+<svg viewBox="0 0 780 290" role="img" aria-label="Fast myelinated A fiber with saltatory conduction between nodes of Ranvier versus slow unmyelinated C fiber with continuous conduction, both ending at a synapse where calcium entry releases neurotransmitter vesicles across the cleft onto receptors.">
+  <text x="20" y="34" font-size="12" font-weight="bold" fill="currentColor">Fast A fiber (myelinated): saltatory</text>
+  <line x1="20" y1="66" x2="500" y2="66" stroke="currentColor" stroke-width="2"/>
+  <g fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round">
+    <line x1="55" y1="66" x2="120" y2="66"/><line x1="140" y1="66" x2="205" y2="66"/>
+    <line x1="225" y1="66" x2="290" y2="66"/><line x1="310" y1="66" x2="375" y2="66"/>
+    <line x1="395" y1="66" x2="460" y2="66"/>
+  </g>
+  <text x="130" y="90" text-anchor="middle" font-size="8" fill="currentColor">myelin</text>
+  <text x="215" y="50" text-anchor="middle" font-size="8" fill="#c0392b">node</text>
+  <path d="M120 52 q10 -10 20 0" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <path d="M290 52 q10 -10 20 0" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="250" y="44" text-anchor="middle" font-size="9" fill="#c0392b">spike jumps node &rarr; node</text>
+  <text x="20" y="140" font-size="12" font-weight="bold" fill="currentColor">Slow C fiber (bare): continuous</text>
+  <line x1="20" y1="172" x2="500" y2="172" stroke="currentColor" stroke-width="2"/>
+  <path d="M55 172 q18 -14 36 0 q18 -14 36 0 q18 -14 36 0 q18 -14 36 0 q18 -14 36 0 q18 -14 36 0 q18 -14 36 0" fill="none" stroke="#2874a6" stroke-width="1.5"/>
+  <text x="250" y="200" text-anchor="middle" font-size="9" fill="#2874a6">spike crawls along whole membrane</text>
+  <!-- synapse -->
+  <rect x="520" y="28" width="250" height="235" rx="10" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="645" y="48" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Synapse</text>
+  <path d="M540 95 h80 v45 h-80 z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="580" y="121" text-anchor="middle" font-size="9" fill="currentColor">terminal</text>
+  <text x="628" y="86" font-size="8" fill="#c0392b">Ca&#2;&#8314; in &rarr; vesicles</text>
+  <circle cx="632" cy="150" r="3" fill="#c0392b"/><circle cx="644" cy="160" r="3" fill="#c0392b"/><circle cx="656" cy="152" r="3" fill="#c0392b"/><circle cx="668" cy="162" r="3" fill="#c0392b"/>
+  <path d="M625 175 h110 v55 h-110 z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="680" y="200" text-anchor="middle" font-size="9" fill="currentColor">next cell</text>
+  <text x="680" y="216" text-anchor="middle" font-size="8" fill="currentColor">ionotropic + metabotropic</text>
+  <text x="680" y="229" text-anchor="middle" font-size="8" fill="currentColor">receptors</text>
+</svg>
+<figcaption><strong>Figure 3.</strong> Signal transfer. Myelinated A fibers conduct fast by jumping between nodes of Ranvier; bare C fibers conduct slowly. At the terminal, Ca&#2;&#8314; entry releases transmitter vesicles; fast ionotropic and slow metabotropic receptors on the next cell set the response.</figcaption>
+</figure>
+
+<!-- ============================================================= -->
+<h2 id="processing">4. How the brain processes the signal</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> Lung afferents terminate first in the nTS of the medulla, which sorts them into genetically defined labeled lines. Output is shaped by a brainstem network: the preBötzinger complex generates the inspiratory rhythm, the pons gates phase transitions, and chemoreceptors (central RTN; peripheral carotid body) report CO&#8322; and O&#8322;. Most lung control is reflexive and completed in well under a second.</div>
+
+<h3>The nTS: first central relay and sorter</h3>
+
+<p>Nearly all vagal lung afferents synapse in the <strong>nucleus of the solitary tract (nTS)</strong> in the dorsal medulla, the first central station for interoception from lung, heart, and gut. The nTS is not a passive junction; it is a heterogeneous sorter. After repeated inhaled allergen, a subset of nTS neurons marked by <strong>Dbh</strong> (dopamine β-hydroxylase, i.e. noradrenergic neurons) is preferentially activated, in a manner requiring mast cells, IL-4, and an intact vagus.<sup><a href="#r-su">7</a></sup> A different nTS subset marked by <strong>Tac1</strong> (tachykinin precursor) drives cough-like defensive behavior: it receives bronchopulmonary chemosensory and mechanosensory input and coordinates downstream medullary modules to produce the forceful expiratory motor pattern of a cough.<sup><a href="#r-gannot">8</a></sup> So already at the front door, lung input is split into behavior-specific channels: one subpopulation tunes airway reactivity, another triggers cough.</p>
+
+<h3>The respiratory rhythm generator: the preBötzinger complex</h3>
+
+<p>Breathing has an intrinsic rhythm, generated by the <strong>preBötzinger complex (preBötC)</strong> in the ventral medulla. The preBötC was identified by microsectioning the neonatal rodent brainstem: removing this limited region abolished respiratory rhythm, and slices containing it generated respiratory-like oscillations with pacemaker-like neurons.<sup><a href="#r-smith">34</a></sup> It is a <strong>central pattern generator</strong>: a network that produces rhythmic output without needing rhythmic input, built from excitatory rhythmogenic interneurons (many derived from <em>Dbx1</em> progenitors) plus pattern-forming interneurons. It drives inspiration, coordinates all phases of the breathing cycle, couples breathing to orofacial behaviors, and is reciprocally linked to emotion and arousal.<sup><a href="#r-delnegro">9</a></sup> Incoming lung signals (via the nTS) modulate this rhythm: speeding it, slowing it, or interrupting it for a cough or breath-hold.</p>
+
+<p>The preBötC sits within a larger <strong>ventral respiratory column</strong>: the Bötzinger complex (expiratory), the rostral and caudal ventral respiratory groups (premotor neurons that drive the motor outputs), and a parafacial region implicated in active expiration. The <strong>pons</strong> — specifically the parabrachial nucleus and Kölliker-Fuse — gates the switch between inspiration and expiration and participates in the inspiratory off-switch that the Hering&ndash;Breuer reflex engages.<sup><a href="#r-delnegro">9</a></sup></p>
+
+<h3>Chemoreception: testing the blood directly</h3>
+
+<p>The brainstem does not only process signals sent from the lung; it also senses blood gases, through two systems. <strong>Central chemoreception</strong> is dominated by the <strong>retrotrapezoid nucleus (RTN)</strong>, whose <strong>Phox2b</strong>-expressing neurons detect CO&#8322;/acidity using proton-sensitive proteins such as <strong>TASK-2</strong> and <strong>GPR4</strong> and push the network to breathe more when CO&#8322; rises; <em>Phox2b</em> mutations cause congenital central hypoventilation syndrome, where automatic breathing fails (especially in sleep).<sup><a href="#r-moreira">10</a></sup> <strong>Peripheral chemoreception</strong> is the job of the <strong>carotid body</strong>, glomus cells at the carotid bifurcation that sense a fall in blood O&#8322; within seconds and signal via the glossopharyngeal nerve; the olfactory receptor <strong>Olfr78</strong> contributes by detecting lactate that accumulates in hypoxia, and Olfr78-mutant mice fail to mount the acute hypoxic ventilatory response while responding normally to CO&#8322;.<sup><a href="#r-changO2">30</a></sup> The brainstem blends the lung's report (via the nTS) with these direct blood readings.</p>
+
+<figure>
+<svg viewBox="0 0 780 360" role="img" aria-label="Brainstem respiratory network. Lung afferents enter the nTS; the preBotzinger complex within the ventral respiratory column generates rhythm; the pons gates phase; the RTN senses CO2 centrally and the carotid body senses O2 peripherally via the glossopharyngeal nerve; premotor neurons drive output.">
+  <rect x="35" y="40" width="710" height="285" rx="14" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="390" y="30" text-anchor="middle" font-size="13" font-weight="bold" fill="currentColor">BRAINSTEM</text>
+  <!-- inputs -->
+  <line x1="35" y1="95" x2="130" y2="95" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar4)"/>
+  <text x="82" y="86" text-anchor="middle" font-size="9" fill="currentColor">lung afferents</text>
+  <!-- nTS -->
+  <rect x="135" y="68" width="120" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <text x="195" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">nTS</text>
+  <text x="195" y="108" text-anchor="middle" font-size="8" fill="currentColor">sorter: Dbh+, Tac1+</text>
+  <text x="195" y="120" text-anchor="middle" font-size="8" fill="currentColor">glutamatergic input</text>
+  <!-- pons -->
+  <rect x="135" y="160" width="120" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="195" y="181" text-anchor="middle" font-size="11" fill="currentColor">Pons</text>
+  <text x="195" y="196" text-anchor="middle" font-size="8" fill="currentColor">parabrachial / KF: phase</text>
+  <!-- preBotC -->
+  <rect x="300" y="68" width="140" height="62" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="370" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">preB&ouml;tC</text>
+  <text x="370" y="106" text-anchor="middle" font-size="8" fill="currentColor">inspiratory rhythm</text>
+  <text x="370" y="118" text-anchor="middle" font-size="8" fill="currentColor">(Dbx1 network)</text>
+  <!-- VRC premotor -->
+  <rect x="300" y="160" width="140" height="50" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="370" y="181" text-anchor="middle" font-size="10" fill="currentColor">ventral resp. column</text>
+  <text x="370" y="196" text-anchor="middle" font-size="8" fill="currentColor">B&ouml;tC + premotor (rVRG)</text>
+  <!-- RTN -->
+  <rect x="300" y="250" width="140" height="55" rx="8" fill="none" stroke="#2874a6" stroke-width="2"/>
+  <text x="370" y="272" text-anchor="middle" font-size="11" fill="currentColor">RTN (Phox2b)</text>
+  <text x="370" y="288" text-anchor="middle" font-size="8" fill="currentColor">central CO&#8322;: TASK-2, GPR4</text>
+  <!-- carotid body -->
+  <rect x="485" y="250" width="150" height="55" rx="8" fill="none" stroke="#b8860b" stroke-width="2"/>
+  <text x="560" y="272" text-anchor="middle" font-size="11" fill="currentColor">Carotid body</text>
+  <text x="560" y="288" text-anchor="middle" font-size="8" fill="currentColor">peripheral O&#8322;: Olfr78 (via CN IX)</text>
+  <!-- output -->
+  <rect x="485" y="68" width="150" height="62" rx="8" fill="none" stroke="#c0392b" stroke-width="2.5"/>
+  <text x="560" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Output nuclei</text>
+  <text x="560" y="108" text-anchor="middle" font-size="8" fill="currentColor">nucleus ambiguus; premotor</text>
+  <text x="560" y="120" text-anchor="middle" font-size="8" fill="currentColor">&rarr; to lung &amp; diaphragm (Ch.5)</text>
+  <!-- arrows -->
+  <line x1="255" y1="95" x2="300" y2="95" stroke="currentColor" stroke-width="2" marker-end="url(#ar4)"/>
+  <line x1="440" y1="95" x2="485" y2="95" stroke="currentColor" stroke-width="2" marker-end="url(#ar4)"/>
+  <line x1="195" y1="160" x2="195" y2="132" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="370" y1="160" x2="370" y2="132" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+  <line x1="370" y1="250" x2="370" y2="212" stroke="#2874a6" stroke-width="2" marker-end="url(#ar4b)"/>
+  <line x1="560" y1="250" x2="430" y2="210" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="3 3"/>
+  <defs>
+    <marker id="ar4" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="currentColor"/></marker>
+    <marker id="ar4b" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#2874a6"/></marker>
+  </defs>
+</svg>
+<figcaption><strong>Figure 4.</strong> The brainstem respiratory network. Lung afferents enter the nTS, which sorts them into labeled lines and feeds the preBötzinger rhythm generator and the wider ventral respiratory column; the pons gates phase transitions; the RTN (central) and carotid body (peripheral, via CN IX) add blood-gas readings. Based on refs 7, 8, 9, 10, 30, 34.</figcaption>
+</figure>
+
+<h3>What "processing" actually means here</h3>
+
+<p>Processing is the combination, not one step. The nTS sorts input by type and routes it. The preBötC sets the baseline rhythm that any response modifies. The RTN and carotid body add chemical safety checks. The pons arbitrates phase. Higher centers — the hypothalamus for body state, and in strong emotion the forebrain — bias the whole network, which is why fear quickens breathing and why you can voluntarily hold your breath until CO&#8322; sensing overrides you. The output is then selected: deeper, shallower, hold, cough, or airway narrowing — mostly as a sub-second reflex. The field now knows the major nuclei and is rapidly resolving the specific subtypes and their connectivity, but a complete, validated wiring diagram of lung control is still being assembled.<sup><a href="#r-prescott">6</a></sup></p>
+
+<!-- ============================================================= -->
+<h2 id="output">5. How the brain sends the processed signal out</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> Output splits into the skeletal breathing pump (preBötC → premotor → phrenic motor neurons → diaphragm) and autonomic control of the airway. Autonomic output uses a two-neuron chain (preganglionic → ganglion → postganglionic). The airway has three efferent systems: cholinergic parasympathetic (constrict), inhibitory NANC (relax, via NO and VIP), and excitatory NANC (sensory-nerve neuropeptides). A mapped allergen circuit runs nTS-Dbh⁺ → nucleus ambiguus → postganglionic → constriction.</div>
+
+<h3>Two kinds of output</h3>
+
+<p>The brainstem issues two categories of command for the lung. <strong>Skeletal-motor</strong> output runs the breathing pump: the preBötC rhythm drives premotor neurons in the ventral respiratory column, which drive <strong>phrenic motor neurons</strong> in the cervical spinal cord that contract the <strong>diaphragm</strong>, plus intercostal motor neurons for the rib muscles.<sup><a href="#r-delnegro">9</a></sup> These are voluntary-type (somatic) motor neurons using nicotinic ACh at the neuromuscular junction. <strong>Autonomic</strong> output tunes the airway tube itself — smooth muscle tone, mucus, blood flow — and is the part most relevant to asthma and cough.</p>
+
+<h3>The two-neuron rule of autonomic output</h3>
+
+<p>Autonomic commands reach organs through <strong>two neurons in series</strong>. The <strong>preganglionic</strong> neuron sits in the CNS (for the parasympathetic vagus, in the medulla — the dorsal motor nucleus of the vagus and the nucleus ambiguus); its axon exits and synapses — using ACh on fast <strong>nicotinic</strong> receptors — onto a <strong>postganglionic</strong> neuron in a peripheral <strong>ganglion</strong>. The postganglionic neuron then contacts the target. For the airway parasympathetic supply, these ganglia sit on the airway wall itself, so the final controller is local to the muscle it governs.<sup><a href="#r-canning">32</a></sup> The same two-neuron plan holds for the sympathetic side, but with the first synapse in the paravertebral chain.</p>
+
+<h3>A fully mapped output path: the allergen circuit</h3>
+
+<p>The clearest end-to-end output path in the lung comes from a 2024 study that traced the entire allergen circuit in mice, lung to brainstem and back.<sup><a href="#r-su">7</a></sup> The chain: repeated inhaled allergen activates the <strong>nTS</strong> (mast-cell-, IL-4-, and vagus-dependent); within the nTS the <strong>Dbh⁺</strong> (noradrenergic) neurons are the responders; they project to the <strong>nucleus ambiguus (NA)</strong>; NA neurons relay to <strong>postganglionic</strong> neurons that directly drive <strong>airway constriction</strong>. Critically, the study showed causation at each node — ablating or chemogenetically silencing Dbh⁺ nTS neurons blunted hyperreactivity, activating them promoted it — and identified <strong>noradrenaline</strong> as the nTS→NA transmitter, because noradrenaline-receptor antagonists in the NA also blunted the response.<sup><a href="#r-su">7</a></sup> This is the template for defining an output circuit: name every node, name the transmitter between nodes, and show bidirectional causal control.</p>
+
+<h3>Three efferent systems at the airway</h3>
+
+<p>Airway smooth muscle is not governed by a simple constrict/relax pair of classical autonomic nerves. In most mammals, including the mouse, there are three functionally distinct efferent systems, and this is where a common oversimplification needs correcting:<sup><a href="#r-canning">32</a>,<a href="#r-mazzone">23</a></sup></p>
+<ol>
+<li><strong>Cholinergic parasympathetic</strong> — postganglionic vagal fibers release <strong>ACh</strong> onto <strong>muscarinic M3</strong> receptors, causing contraction and mucus secretion. This is the dominant bronchoconstrictor pathway.</li>
+<li><strong>Inhibitory NANC (iNANC)</strong> — postganglionic <em>noncholinergic</em> parasympathetic nerves that relax airway muscle using <strong>nitric oxide (NO)</strong> and <strong>VIP</strong>. In humans and many species these — not sympathetic nerves — provide the principal relaxant innervation of airway smooth muscle.</li>
+<li><strong>Excitatory NANC (eNANC)</strong> — sensory C-fiber collaterals that release <strong>tachykinins</strong> (substance P, neurokinin A) and CGRP locally, producing "neurogenic inflammation": bronchoconstriction, plasma extravasation, and mucus. This is the efferent-like function of sensory nerves, and it links Chapter 2's nociceptors directly to tissue effects.</li>
+</ol>
+<p>The <strong>sympathetic</strong> contribution is comparatively minor on airway smooth muscle: direct sympathetic innervation of airway smooth muscle is sparse or absent in humans and in the mouse, so bronchodilation depends largely on <em>circulating</em> adrenaline from the adrenal medulla acting on <strong>β2-adrenergic</strong> receptors, plus the iNANC nerves above.<sup><a href="#r-canning">32</a></sup> This is a genuine species-level nuance worth carrying: when you read a mouse airway paper, do not assume a dense sympathetic bronchodilator supply.</p>
+
+<figure>
+<svg viewBox="0 0 780 250" role="img" aria-label="Autonomic output path: nTS Dbh neurons signal via noradrenaline to the nucleus ambiguus, a preganglionic neuron runs down the vagus to an airway ganglion using nicotinic acetylcholine, and a postganglionic neuron releases acetylcholine onto airway smooth muscle; parallel inhibitory NANC nerves release NO and VIP.">
+  <rect x="20" y="85" width="110" height="60" rx="8" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="75" y="110" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">nTS Dbh&#8314;</text>
+  <text x="75" y="126" text-anchor="middle" font-size="8" fill="currentColor">decision</text>
+  <rect x="170" y="85" width="115" height="60" rx="8" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="227" y="108" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">Nucleus</text>
+  <text x="227" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">ambiguus</text>
+  <circle cx="420" cy="115" r="27" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="420" y="111" text-anchor="middle" font-size="8" fill="currentColor">airway</text>
+  <text x="420" y="123" text-anchor="middle" font-size="8" fill="currentColor">ganglion</text>
+  <rect x="560" y="80" width="130" height="72" rx="8" fill="none" stroke="#2874a6" stroke-width="2"/>
+  <text x="625" y="106" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">airway smooth</text>
+  <text x="625" y="120" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">muscle + glands</text>
+  <!-- arrows -->
+  <line x1="130" y1="115" x2="170" y2="115" stroke="currentColor" stroke-width="2" marker-end="url(#ar5)"/>
+  <text x="150" y="104" text-anchor="middle" font-size="7" fill="currentColor">NA</text>
+  <line x1="285" y1="115" x2="391" y2="115" stroke="currentColor" stroke-width="2" marker-end="url(#ar5)"/>
+  <text x="338" y="104" text-anchor="middle" font-size="8" fill="currentColor">preganglionic</text>
+  <text x="338" y="136" text-anchor="middle" font-size="8" fill="currentColor">nicotinic ACh</text>
+  <line x1="447" y1="115" x2="560" y2="115" stroke="#2874a6" stroke-width="2" marker-end="url(#ar5b)"/>
+  <text x="503" y="104" text-anchor="middle" font-size="8" fill="currentColor">postganglionic</text>
+  <text x="503" y="136" text-anchor="middle" font-size="8" fill="currentColor">ACh &rarr; M3 (constrict)</text>
+  <text x="227" y="175" text-anchor="middle" font-size="9" font-style="italic" fill="currentColor">nTS&rarr;NA transmitter: noradrenaline</text>
+  <text x="625" y="178" text-anchor="middle" font-size="8" fill="currentColor">parallel iNANC: NO, VIP (relax)</text>
+  <text x="625" y="192" text-anchor="middle" font-size="8" fill="currentColor">eNANC sensory: SP, NKA, CGRP</text>
+  <defs>
+    <marker id="ar5" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="currentColor"/></marker>
+    <marker id="ar5b" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#2874a6"/></marker>
+  </defs>
+</svg>
+<figcaption><strong>Figure 5.</strong> The autonomic output path for the allergen circuit (Su et al. 2024), plus the parallel NANC systems. The nTS-Dbh⁺ decision passes by noradrenaline to the nucleus ambiguus, then preganglionic (nicotinic) → airway ganglion → postganglionic (ACh/M3) → constriction. Inhibitory NANC nerves (NO, VIP) relax, and excitatory NANC sensory nerves release tachykinins. Based on refs 7, 23, 32.</figcaption>
+</figure>
+
+<table>
+<caption>Table 4. The efferent systems acting on airway smooth muscle.</caption>
+<thead>
+<tr><th>System</th><th>Nerve origin</th><th>Transmitter(s)</th><th>Target receptor</th><th>Net effect</th><th>Ref</th></tr>
+</thead>
+<tbody>
+<tr><td>Cholinergic parasympathetic</td><td>Postganglionic vagal</td><td>Acetylcholine</td><td>Muscarinic M3</td><td>Constrict + mucus</td><td>23, 32</td></tr>
+<tr><td>Inhibitory NANC (iNANC)</td><td>Noncholinergic parasympathetic</td><td>NO, VIP</td><td>Guanylyl/adenylyl cyclase</td><td>Relax (main relaxant nerves)</td><td>32</td></tr>
+<tr><td>Excitatory NANC (eNANC)</td><td>Sensory C-fiber collaterals</td><td>Substance P, NKA, CGRP</td><td>NK1/NK2, CGRP-R</td><td>Neurogenic inflammation</td><td>23, 32</td></tr>
+<tr><td>Sympathetic / circulating</td><td>Sparse nerves; adrenal adrenaline</td><td>(Nor)adrenaline</td><td>β2-adrenergic</td><td>Relax (mostly humoral in mouse)</td><td>32</td></tr>
+</tbody>
+</table>
+
+<!-- ============================================================= -->
+<h2 id="response">6. How the output reaches the tissue, and how the tissue responds</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> At the airway, ACh on M3 (Gq→PLCβ→IP3→Ca²⁺) contracts muscle and drives mucus; β2 on Gs→cAMP→PKA relaxes it. Beyond this fast response, nerves and type 2 immune cells (ILC2s, Th2, mast cells) form amplifying loops via neuropeptides (CGRP, VIP, SP, NMU). And the brain actively regulates body-wide inflammation through the vagus (the inflammatory reflex), a controller, not a bystander.</div>
+
+<h3>The fast response: receptor signaling in airway muscle</h3>
+
+<p>Now the command has arrived. How does a transmitter change tissue behavior? Through defined G-protein cascades you will recognize:</p>
+<h4>Contraction (muscarinic M3)</h4>
+<p>ACh binds <strong>M3</strong>, a <strong>Gq</strong>-coupled receptor. Gq activates <strong>phospholipase C-β</strong>, which cleaves PIP2 into <strong>IP3</strong> and <strong>DAG</strong>. IP3 releases Ca²⁺ from the sarcoplasmic reticulum; the rise in intracellular Ca²⁺ activates <strong>myosin light-chain kinase</strong>, driving smooth-muscle <strong>contraction</strong> — bronchoconstriction. The same M3 signaling on submucosal glands and goblet cells drives <strong>mucus</strong>.<sup><a href="#r-canning">32</a></sup></p>
+<h4>Relaxation (β2-adrenergic and iNANC)</h4>
+<p>Adrenaline/noradrenaline binds <strong>β2</strong>, a <strong>Gs</strong>-coupled receptor. Gs activates <strong>adenylyl cyclase</strong> → <strong>cAMP</strong> → <strong>protein kinase A</strong>, which lowers intracellular Ca²⁺ and desensitizes the contractile machinery → <strong>relaxation</strong>. This is exactly why a β2 agonist (albuterol/salbutamol) is the rescue inhaler for asthma. The iNANC nerves reach the same endpoint by a parallel route: <strong>NO</strong> activates soluble guanylyl cyclase (→ cGMP), and <strong>VIP</strong> activates Gs/cAMP.<sup><a href="#r-canning">32</a></sup> Airway caliber at any instant is the integral of these opposing cascades.</p>
+
+<h3>The slower response: a nerve–immune amplifier</h3>
+
+<p>The lung is a barrier immune organ, and the last decade established that its nerves and immune cells talk bidirectionally — a theme reviewed broadly for barrier tissues.<sup><a href="#r-veiga">33</a>,<a href="#r-mazzone">23</a></sup> For an immunologist, the concrete lung circuits are the payoff:</p>
+<ul>
+<li>Lung <strong>nociceptors</strong> release neuropeptides that recruit and activate immune cells; silencing Nav1.8⁺ nociceptors sharply reduces allergic airway inflammation. The cytokine <strong>IL-5</strong> acts back on the nerves to evoke <strong>VIP</strong> release, which stimulates CD4⁺ T cells and ILC2s — a feed-forward neuro-immune loop that worsens allergic inflammation.<sup><a href="#r-talbot">4</a></sup></li>
+<li>The neuropeptide <strong>NMU</strong>, via <strong>NMUR1</strong> on ILC2s, strongly amplifies ILC2-driven allergic lung inflammation; NMU co-administered with IL-25 greatly magnifies the response, and loss of NMU–NMUR1 reduces ILC2 effector function.<sup><a href="#r-wallrapp">11</a></sup></li>
+<li><strong>PNECs</strong> pour <strong>CGRP</strong> onto ILC2s and <strong>GABA</strong> onto goblet cells, amplifying type 2 immunity and mucus at airway branch points.<sup><a href="#r-sui">5</a></sup></li>
+</ul>
+<p>Downstream, these converge on the familiar type 2 module — IL-4/IL-5/IL-13, eosinophilia, goblet-cell metaplasia, and airway hyperresponsiveness. The point is that the nervous system is woven into this module as both a trigger and an amplifier, not a side channel.</p>
+
+<h3>The brain as an inflammation controller: the inflammatory reflex</h3>
+
+<p>The most consequential idea here is that the CNS actively regulates peripheral immunity. The classical demonstration is the <strong>inflammatory reflex</strong>: electrical stimulation of the vagus attenuates systemic TNF and prevents endotoxic shock, and ACh suppresses pro-inflammatory cytokine (TNF, IL-1, IL-6, IL-18) release from endotoxin-stimulated macrophages.<sup><a href="#r-borovikova">24</a>,<a href="#r-tracey">31</a></sup> The efferent arm terminates, unexpectedly, through a T cell: the splenic circuit requires an ACh-synthesizing (ChAT⁺) memory T-cell population that relays the neural signal, and the ACh acts on the <strong>α7 nicotinic receptor</strong> on cytokine-producing macrophages to suppress TNF.<sup><a href="#r-rosasballina">25</a></sup> This "cholinergic anti-inflammatory pathway" is a hard-wired, reflexive brake on inflammation.</p>
+
+<p>A 2024 study generalized this into a full <strong>body–brain inflammation circuit</strong>: distinct vagal sensory neurons detect pro-inflammatory versus anti-inflammatory signals and report them to the brain, which then sends commands that shape the course of the peripheral immune response. Silencing the circuit let inflammation run out of control; activating it let the brain dial inflammation down, suppressing pro-inflammatory responses while enhancing an anti-inflammatory state.<sup><a href="#r-jin">12</a></sup> For the lung, this reframes "the response": airway tissue state is co-managed by neural, immune, and brain-level control over minutes to hours, which is why neural nodes (e.g., the Dbh⁺ nТS neurons) are now candidate therapeutic targets in asthma.<sup><a href="#r-su">7</a></sup></p>
+
+<figure>
+<svg viewBox="0 0 780 300" role="img" aria-label="Left: airway muscle signaling, acetylcholine via M3 Gq raising calcium to contract, versus beta2 via Gs cAMP to relax. Right: the inflammatory reflex, afferent vagus senses cytokines, efferent vagus to splenic nerve to ChAT T cell to acetylcholine on alpha7 receptor on macrophage, suppressing TNF.">
+  <!-- left: muscle signaling -->
+  <text x="190" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Airway muscle: contract vs relax</text>
+  <rect x="40" y="45" width="130" height="95" rx="8" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="105" y="66" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">ACh &rarr; M3 (Gq)</text>
+  <text x="105" y="86" text-anchor="middle" font-size="9" fill="currentColor">PLC&beta; &rarr; IP3</text>
+  <text x="105" y="102" text-anchor="middle" font-size="9" fill="currentColor">&rarr; Ca&#2;&#8314; &uarr; &rarr; MLCK</text>
+  <text x="105" y="122" text-anchor="middle" font-size="10" font-weight="bold" fill="#c0392b">CONTRACT</text>
+  <rect x="210" y="45" width="130" height="95" rx="8" fill="none" stroke="#2874a6" stroke-width="2"/>
+  <text x="275" y="66" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">&beta;2 (Gs)</text>
+  <text x="275" y="86" text-anchor="middle" font-size="9" fill="currentColor">AC &rarr; cAMP</text>
+  <text x="275" y="102" text-anchor="middle" font-size="9" fill="currentColor">&rarr; PKA &rarr; Ca&#2;&#8314; &darr;</text>
+  <text x="275" y="122" text-anchor="middle" font-size="10" font-weight="bold" fill="#2874a6">RELAX</text>
+  <text x="190" y="160" text-anchor="middle" font-size="8" font-style="italic" fill="currentColor">iNANC (NO&rarr;cGMP, VIP&rarr;cAMP) also relaxes</text>
+  <!-- right: inflammatory reflex -->
+  <text x="580" y="28" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">Inflammatory reflex</text>
+  <ellipse cx="470" cy="80" rx="42" ry="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="470" y="78" text-anchor="middle" font-size="9" fill="currentColor">brainstem</text>
+  <text x="470" y="90" text-anchor="middle" font-size="8" fill="currentColor">(nTS)</text>
+  <line x1="470" y1="140" x2="470" y2="110" stroke="currentColor" stroke-width="2" marker-end="url(#ar6u)"/>
+  <text x="430" y="132" font-size="8" fill="currentColor">afferent:</text>
+  <text x="430" y="143" font-size="8" fill="currentColor">senses cytokines</text>
+  <line x1="505" y1="95" x2="560" y2="150" stroke="#c0392b" stroke-width="2" marker-end="url(#ar6d)"/>
+  <text x="560" y="120" font-size="8" fill="currentColor">efferent vagus</text>
+  <rect x="520" y="155" width="90" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="565" y="176" text-anchor="middle" font-size="8" fill="currentColor">splenic nerve (NA)</text>
+  <rect x="520" y="200" width="90" height="34" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="565" y="221" text-anchor="middle" font-size="8" fill="currentColor">ChAT&#8314; T cell &rarr; ACh</text>
+  <rect x="630" y="200" width="120" height="34" rx="5" fill="none" stroke="#2874a6" stroke-width="1.8"/>
+  <text x="690" y="216" text-anchor="middle" font-size="8" fill="currentColor">macrophage &alpha;7 nAChR</text>
+  <text x="690" y="228" text-anchor="middle" font-size="8" font-weight="bold" fill="#2874a6">TNF &darr;</text>
+  <line x1="565" y1="189" x2="565" y2="200" stroke="currentColor" stroke-width="1.3" marker-end="url(#ar6d)"/>
+  <line x1="610" y1="217" x2="630" y2="217" stroke="currentColor" stroke-width="1.3" marker-end="url(#ar6d)"/>
+  <defs>
+    <marker id="ar6u" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="currentColor"/></marker>
+    <marker id="ar6d" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="currentColor"/></marker>
+  </defs>
+</svg>
+<figcaption><strong>Figure 6.</strong> Left: the opposing G-protein cascades that set airway caliber (M3/Gq → contract; β2/Gs → relax; iNANC also relaxes). Right: the inflammatory reflex — afferent vagus senses cytokines; efferent vagus → splenic nerve → ChAT⁺ T cell → ACh → α7 nAChR on macrophages → reduced TNF. Based on refs 24, 25, 31, 32.</figcaption>
+</figure>
+
+<p><strong>Species caveat, restated honestly:</strong> because direct sympathetic innervation of mouse airway smooth muscle is sparse, mouse bronchodilation leans on iNANC nerves and circulating adrenaline rather than dense sympathetic wiring.<sup><a href="#r-canning">32</a></sup> Translate mouse airway-tone findings to humans with that difference in mind.</p>
+
+<!-- ============================================================= -->
+<h2 id="structure">7. The whole structure: brain and periphery together</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> The pieces form one control loop: lung sensors → vagus up → nTS → brainstem processing → output nuclei → vagus down → airway → response → altered sensing. The CNS is the hub; the vagus is the two-way cable. The same loop plan repeats for heart, gut, and immune control, sharing the nTS/vagus hub but using different sensors and effectors.</div>
+
+<h3>The central hierarchy, from automatic to flexible</h3>
+<ul>
+<li><strong>Spinal cord</strong> — main cable to the body; runs reflexes; carries phrenic output to the diaphragm; sends out sympathetic fibers.</li>
+<li><strong>Medulla</strong> — lung command central: nTS (input/sorting), preBötC and ventral respiratory column (rhythm/premotor), RTN (central CO&#8322;), nucleus ambiguus and dorsal motor nucleus of the vagus (parasympathetic output).<sup><a href="#r-delnegro">9</a></sup></li>
+<li><strong>Pons</strong> — parabrachial/Kölliker-Fuse; phase switching and reflex integration.</li>
+<li><strong>Cerebellum</strong> — coordinates the motor act of breathing.</li>
+<li><strong>Hypothalamus</strong> — body-state set points (temperature, stress, energy), and the neuro-endocrine link; biases autonomic and respiratory tone.</li>
+<li><strong>Thalamus</strong> — relays signals that must reach awareness, such as air hunger/breathlessness.</li>
+<li><strong>Cerebral cortex</strong> — voluntary control and conscious sensation; can override the brainstem transiently but not past the CO&#8322; safety limit.</li>
+</ul>
+
+<h3>The peripheral divisions</h3>
+<p>The PNS is somatic (skin, skeletal muscle) and autonomic (organs). The autonomic half is parasympathetic (vagus; constricts airways, slows heart), sympathetic (thoracic cord; generally opposite), and enteric (gut, semi-autonomous). Nearly every organ receives both parasympathetic and sympathetic input, and the moment-to-moment balance sets organ state. The vagal afferents that report from these organs are organized by the three-dimensional code — organ, tissue layer, stimulus modality — introduced in Chapter 1, which lets a limited cell-type repertoire report precisely on the whole viscera.<sup><a href="#r-zhao">13</a></sup></p>
+
+<figure>
+<svg viewBox="0 0 780 430" role="img" aria-label="The full control loop. Lung sensors send signals up the vagus to the brainstem nTS, through processing nuclei, out via output nuclei, back down the vagus to the airway, whose response changes what the sensors detect, closing the loop. Higher brain regions bias the loop.">
+  <rect x="300" y="350" width="180" height="60" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text x="390" y="375" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">LUNG / AIRWAY</text>
+  <text x="390" y="392" text-anchor="middle" font-size="8" fill="currentColor">sensors + smooth muscle + immune cells</text>
+  <rect x="250" y="45" width="280" height="155" rx="12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="390" y="35" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">MEDULLA</text>
+  <rect x="265" y="60" width="110" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  <text x="320" y="84" text-anchor="middle" font-size="10" fill="currentColor">nTS (in)</text>
+  <rect x="395" y="60" width="120" height="40" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="455" y="78" text-anchor="middle" font-size="9" fill="currentColor">preB&ouml;tC / VRC</text>
+  <text x="455" y="91" text-anchor="middle" font-size="8" fill="currentColor">+ RTN + pons</text>
+  <rect x="330" y="140" width="120" height="42" rx="6" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+  <text x="390" y="165" text-anchor="middle" font-size="10" fill="currentColor">NA / DMV (out)</text>
+  <line x1="375" y1="80" x2="395" y2="80" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar7)"/>
+  <line x1="450" y1="100" x2="420" y2="140" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar7)"/>
+  <ellipse cx="640" cy="95" rx="78" ry="48" fill="none" stroke="currentColor" stroke-width="1.3"/>
+  <text x="640" y="88" text-anchor="middle" font-size="10" fill="currentColor">cortex, thalamus,</text>
+  <text x="640" y="104" text-anchor="middle" font-size="10" fill="currentColor">hypothalamus</text>
+  <line x1="562" y1="100" x2="520" y2="110" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#ar7)"/>
+  <text x="560" y="150" text-anchor="middle" font-size="8" fill="currentColor">bias / override</text>
+  <path d="M330 350 C 190 275, 190 150, 300 95" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#ar7)"/>
+  <text x="150" y="235" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">UP: sensory</text>
+  <text x="150" y="251" text-anchor="middle" font-size="9" fill="currentColor">(vagal afferent)</text>
+  <path d="M440 165 C 580 215, 580 315, 470 352" fill="none" stroke="#c0392b" stroke-width="2.5" marker-end="url(#ar7r)"/>
+  <text x="635" y="255" text-anchor="middle" font-size="11" font-weight="bold" fill="currentColor">DOWN: command</text>
+  <text x="635" y="271" text-anchor="middle" font-size="9" fill="currentColor">(vagal efferent)</text>
+  <text x="390" y="305" text-anchor="middle" font-size="9" font-style="italic" fill="currentColor">tissue response changes what sensors detect &rarr; loop repeats</text>
+  <defs>
+    <marker id="ar7" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="currentColor"/></marker>
+    <marker id="ar7r" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><polygon points="0 0, 8 3.5, 0 7" fill="#c0392b"/></marker>
+  </defs>
+</svg>
+<figcaption><strong>Figure 7.</strong> The whole loop, containing all six earlier chapters. Lung sensors → vagus up → nTS (in) → preBötC/VRC/RTN/pons (process) → nucleus ambiguus / dorsal motor nucleus (out) → vagus down → airway → response → altered sensing. Higher centers bias the loop.</figcaption>
+</figure>
+
+<h3>One loop, many copies</h3>
+<p>This architecture repeats across the viscera. The heart has its version (baroreceptors → nTS → nucleus ambiguus → heart rate; the baroreflex). The gut has its own (stretch and nutrient sensors → nTS → motor output → motility, satiety). The immune system has the inflammatory reflex (Chapter 6). All share the nTS/brainstem hub and the vagus cable but use different sensor molecules, different nodose subtypes, and different effectors. Learning the lung loop therefore gives you a transferable template for interoception generally: the vagus as the body's reporting-and-command line, and the brainstem as where incoming body news becomes outgoing body control.<sup><a href="#r-prescott">6</a>,<a href="#r-zhao">13</a></sup></p>
+
+<!-- ============================================================= -->
+<h2 id="methods">8. Methods and technology used to study this</h2>
+
+<div class="keypoint-box"><strong>Key point.</strong> The modern program is: define cell types by their genes (sequencing), gain genetic access (Cre/Flp lines), map their anatomy and wiring (tissue clearing, viral and rabies tracing, reference atlases), record their activity (calcium imaging, fiber photometry, miniscopes, silicon probes), and prove causation by switching them on and off (optogenetics, chemogenetics, ablation, knockout). The causal tools are what turn correlation into mechanism.</div>
+
+<p>Almost every claim in this book rests on a handful of techniques, and knowing them lets you judge how strong a result is. The central shift of the last ~15 years is from treating "the vagus" as one entity to manipulating specific, genetically defined neuron types one at a time.</p>
+
+<h3>Define the parts: single-cell and spatial genomics</h3>
+<p><strong>Single-cell RNA sequencing (scRNA-seq)</strong> reads the transcriptome of each neuron and clusters cells into types by gene expression; this built the vagal sensory atlas (~18 nodose types; nodose vs jugular distinction) and supplied the marker genes used in every downstream experiment.<sup><a href="#r-kupari">3</a></sup> <strong>Spatial transcriptomics</strong> adds location, and when combined with calcium-imaging-guided readout and projection "barcodes" it revealed the multidimensional (organ × layer × modality) code of the vagal system.<sup><a href="#r-zhao">13</a></sup> These marker genes are the handles for genetic access, typically via <strong>Cre/Flp driver lines</strong> and intersectional strategies that restrict manipulation to one molecularly defined population.</p>
+
+<h3>Map the anatomy and wiring</h3>
+<p><strong>Tissue clearing with whole-mount immunolabeling</strong> renders an intact organ or brain transparent and labels chosen proteins for 3-D imaging without sectioning; <strong>iDISCO</strong> and <strong>CLARITY</strong> are the widely used methods.<sup><a href="#r-renier">17</a>,<a href="#r-chung">27</a></sup> <strong>Viral tracing</strong> maps connectivity: anterograde AAVs show where a population projects, and <strong>monosynaptic rabies tracing</strong> identifies the neurons directly presynaptic to a defined starting cell, unambiguously resolving one synaptic step.<sup><a href="#r-wickersham">26</a></sup> This class of tool mapped the lung→nTS→NA→airway chain.<sup><a href="#r-su">7</a></sup> A shared 3-D reference, the <strong>Allen Mouse Brain Common Coordinate Framework</strong>, lets different labs register data to the same coordinates.<sup><a href="#r-allen">18</a></sup></p>
+
+<h3>Record the activity</h3>
+<p><strong>Calcium imaging</strong> with genetically encoded sensors (the <strong>GCaMP</strong> family) reports firing as fluorescence; GCaMP6 is sensitive enough to detect single action potentials and individual dendritic events.<sup><a href="#r-gcamp">19</a></sup> <strong>Fiber photometry</strong> records bulk activity from a genetically and projection-defined pathway in a behaving animal through an optical fiber.<sup><a href="#r-gunaydin">28</a></sup> <strong>Miniaturized head-mounted microscopes</strong> ("miniscopes") image hundreds of individual cells in freely moving mice.<sup><a href="#r-ghosh">29</a></sup> <strong>Silicon probes</strong> such as <strong>Neuropixels</strong> record the actual spikes of hundreds of neurons with millisecond timing across brain regions in moving animals.<sup><a href="#r-jun">20</a></sup> Imaging gives identity and many cells; electrodes give exact timing — labs use both.</p>
+
+<h3>Prove causation: turn neurons on and off</h3>
+<p>This is the decisive category. <strong>Optogenetics</strong> expresses a light-gated channel (channelrhodopsin) so a light pulse drives exactly the targeted neurons on a millisecond timescale; this showed the opposite breathing effects of P2ry1 versus Npy2r neurons.<sup><a href="#r-opto">21</a>,<a href="#r-chang">1</a></sup> <strong>Chemogenetics (DREADDs)</strong> expresses an engineered receptor activated only by an inert drug (e.g., CNO), switching neurons on or off for hours — well suited to slow processes like inflammation; this showed Dbh⁺ nTS neurons bidirectionally control airway hyperreactivity.<sup><a href="#r-dreadd">22</a>,<a href="#r-su">7</a></sup> <strong>Genetic ablation</strong> (e.g., diphtheria-toxin or caspase strategies) removes a defined cell type, and <strong>gene knockout</strong> removes a single molecule — as when deleting Piezo2 abolished the stretch reflex.<sup><a href="#r-nono">2</a></sup> The Su et al. allergen study is a good exemplar because it combined all four categories — sequencing, tracing, activity readout, and causal on/off manipulation — to build one validated circuit.<sup><a href="#r-su">7</a></sup></p>
+
+<figure>
+<svg viewBox="0 0 780 250" role="img" aria-label="A toolbox chart mapping five research steps to methods: define parts by sequencing, access by Cre lines, map wiring by clearing and rabies tracing, record activity by imaging and probes, and prove causation by optogenetics and chemogenetics.">
+  <g font-size="9.5" fill="currentColor">
+  <rect x="12" y="35" width="148" height="200" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="86" y="56" text-anchor="middle" font-size="10.5" font-weight="bold">Define parts</text>
+  <line x1="22" y1="64" x2="150" y2="64" stroke="currentColor" stroke-width="1"/>
+  <text x="86" y="92" text-anchor="middle">scRNA-seq</text>
+  <text x="86" y="110" text-anchor="middle">spatial</text>
+  <text x="86" y="124" text-anchor="middle">transcriptomics</text>
+  <text x="86" y="150" text-anchor="middle" font-style="italic" font-size="8.5">&rarr; cell types,</text>
+  <text x="86" y="163" text-anchor="middle" font-style="italic" font-size="8.5">marker genes</text>
+
+  <rect x="166" y="35" width="148" height="200" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="240" y="56" text-anchor="middle" font-size="10.5" font-weight="bold">Map wiring</text>
+  <line x1="176" y1="64" x2="304" y2="64" stroke="currentColor" stroke-width="1"/>
+  <text x="240" y="92" text-anchor="middle">iDISCO / CLARITY</text>
+  <text x="240" y="116" text-anchor="middle">AAV anterograde</text>
+  <text x="240" y="140" text-anchor="middle">rabies monosynaptic</text>
+  <text x="240" y="164" text-anchor="middle">Allen atlas (CCF)</text>
+
+  <rect x="320" y="35" width="148" height="200" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="394" y="56" text-anchor="middle" font-size="10.5" font-weight="bold">Record activity</text>
+  <line x1="330" y1="64" x2="458" y2="64" stroke="currentColor" stroke-width="1"/>
+  <text x="394" y="92" text-anchor="middle">GCaMP imaging</text>
+  <text x="394" y="116" text-anchor="middle">fiber photometry</text>
+  <text x="394" y="140" text-anchor="middle">miniscope</text>
+  <text x="394" y="164" text-anchor="middle">Neuropixels</text>
+
+  <rect x="474" y="35" width="150" height="200" rx="8" fill="none" stroke="#c0392b" stroke-width="2"/>
+  <text x="549" y="56" text-anchor="middle" font-size="10.5" font-weight="bold">Prove causation</text>
+  <line x1="484" y1="64" x2="614" y2="64" stroke="#c0392b" stroke-width="1"/>
+  <text x="549" y="92" text-anchor="middle">optogenetics</text>
+  <text x="549" y="105" text-anchor="middle" font-size="8">(light, ms)</text>
+  <text x="549" y="128" text-anchor="middle">chemogenetics</text>
+  <text x="549" y="141" text-anchor="middle" font-size="8">(DREADDs, hours)</text>
+  <text x="549" y="164" text-anchor="middle">ablation / knockout</text>
+  <text x="549" y="196" text-anchor="middle" font-style="italic" font-size="8.5">the key proof step</text>
+
+  <rect x="630" y="35" width="138" height="200" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text x="699" y="56" text-anchor="middle" font-size="10.5" font-weight="bold">Access</text>
+  <line x1="640" y1="64" x2="758" y2="64" stroke="currentColor" stroke-width="1"/>
+  <text x="699" y="92" text-anchor="middle">Cre / Flp lines</text>
+  <text x="699" y="116" text-anchor="middle">intersectional</text>
+  <text x="699" y="140" text-anchor="middle">genetics</text>
+  <text x="699" y="170" text-anchor="middle" font-style="italic" font-size="8.5">targets one</text>
+  <text x="699" y="183" text-anchor="middle" font-style="italic" font-size="8.5">defined type</text>
+  </g>
+</svg>
+<figcaption><strong>Figure 8.</strong> The modern toolbox, grouped by research step. Genetic access (right) restricts every other method to one molecularly defined population; the causal tools (red) are what let scientists show a cell <em>drives</em> a behavior rather than merely accompanies it.</figcaption>
+</figure>
+
+<table>
+<caption>Table 5. Methods toolbox: step, example method, and a finding in this book that used it.</caption>
+<thead>
+<tr><th>Step</th><th>Method</th><th>Example finding</th><th>Ref</th></tr>
+</thead>
+<tbody>
+<tr><td>Define parts</td><td>scRNA-seq; spatial transcriptomics</td><td>~18 nodose types; 3-D vagal code</td><td>3, 13</td></tr>
+<tr><td>Map wiring</td><td>iDISCO / CLARITY; rabies; AAV; Allen CCF</td><td>lung→nTS→NA→airway chain</td><td>7, 17, 18, 26, 27</td></tr>
+<tr><td>Record activity</td><td>GCaMP; fiber photometry; miniscope; Neuropixels</td><td>single-spike imaging; pathway dynamics</td><td>19, 20, 28, 29</td></tr>
+<tr><td>Prove causation</td><td>Optogenetics; chemogenetics; ablation; knockout</td><td>P2ry1 vs Npy2r opposite effects; Dbh⁺ controls AHR; Piezo2 reflex loss</td><td>1, 2, 7, 21, 22</td></tr>
+</tbody>
+</table>
+
+<h3>An honest word on limits</h3>
+<p>These tools are powerful but bounded. Genetic targeting uses one or two marker genes, and a marker is rarely perfectly specific to a function, so claims need confirmation across markers and ideally across methods. Forcing a neuron to fire with light or CNO is not its natural firing pattern, so a positive result shows a cell <em>can</em> drive a behavior, not that it always does under physiological conditions. Mouse findings do not always transfer — recall the sparse sympathetic innervation of mouse airway smooth muscle.<sup><a href="#r-canning">32</a></sup> And for many vagal subtypes the actual transduction molecule remains unknown.<sup><a href="#r-prescott">6</a></sup> The field is moving fast, but the map is unfinished; reading these papers with the limits in view is part of doing the work well.</p>
+
+<hr>
+
+<!-- ============================================================= -->
+<h2 id="refs">References</h2>
+<p class="note">Facts and citations were drawn from peer-reviewed articles retrieved from <strong>PubMed</strong>; links go to each article's DOI. Standard physiology (ion gradients, conduction speeds, G-protein cascades) is textbook background and is not individually cited.</p>
+
+<ol class="refs">
+<li id="r-chang">Chang RB, Strochlic DE, Williams EK, Umans BD, Liberles SD. <em>Vagal sensory neuron subtypes that differentially control breathing.</em> Cell. 2015;161(3):622&ndash;633. <a href="https://doi.org/10.1016/j.cell.2015.03.022">DOI</a></li>
+<li id="r-nono">Nonomura K, Woo SH, Chang RB, et al. <em>Piezo2 senses airway stretch and mediates lung inflation-induced apnoea.</em> Nature. 2017;541(7636):176&ndash;181. <a href="https://doi.org/10.1038/nature20793">DOI</a></li>
+<li id="r-kupari">Kupari J, Häring M, Agirre E, Castelo-Branco G, Ernfors P. <em>An atlas of vagal sensory neurons and their molecular specialization.</em> Cell Rep. 2019;27(8):2508&ndash;2523.e4. <a href="https://doi.org/10.1016/j.celrep.2019.04.096">DOI</a></li>
+<li id="r-talbot">Talbot S, Abdulnour RE, Burkett PR, et al. <em>Silencing nociceptor neurons reduces allergic airway inflammation.</em> Neuron. 2015;87(2):341&ndash;354. <a href="https://doi.org/10.1016/j.neuron.2015.06.007">DOI</a></li>
+<li id="r-sui">Sui P, Wiesner DL, Xu J, et al. <em>Pulmonary neuroendocrine cells amplify allergic asthma responses.</em> Science. 2018;360(6393):eaan8546. <a href="https://doi.org/10.1126/science.aan8546">DOI</a></li>
+<li id="r-prescott">Prescott SL, Liberles SD. <em>Internal senses of the vagus nerve.</em> Neuron. 2022;110(4):579&ndash;599. <a href="https://doi.org/10.1016/j.neuron.2021.12.020">DOI</a></li>
+<li id="r-su">Su Y, Xu J, Zhu Z, et al. <em>Brainstem Dbh&#8314; neurons control allergen-induced airway hyperreactivity.</em> Nature. 2024;631(8021):601&ndash;609. <a href="https://doi.org/10.1038/s41586-024-07608-5">DOI</a></li>
+<li id="r-gannot">Gannot N, Li X, Phillips CD, et al. <em>A vagal-brainstem interoceptive circuit for cough-like defensive behaviors in mice.</em> Nat Neurosci. 2024;27(9):1734&ndash;1744. <a href="https://doi.org/10.1038/s41593-024-01712-5">DOI</a></li>
+<li id="r-delnegro">Del Negro CA, Funk GD, Feldman JL. <em>Breathing matters.</em> Nat Rev Neurosci. 2018;19(6):351&ndash;367. <a href="https://doi.org/10.1038/s41583-018-0003-6">DOI</a></li>
+<li id="r-moreira">Moreira TS, Takakura AC, Czeisler C, Otero JJ. <em>Respiratory and autonomic dysfunction in congenital central hypoventilation syndrome.</em> J Neurophysiol. 2016;116(2):742&ndash;752. <a href="https://doi.org/10.1152/jn.00026.2016">DOI</a></li>
+<li id="r-wallrapp">Wallrapp A, Riesenfeld SJ, Burkett PR, et al. <em>The neuropeptide NMU amplifies ILC2-driven allergic lung inflammation.</em> Nature. 2017;549(7672):351&ndash;356. <a href="https://doi.org/10.1038/nature24029">DOI</a></li>
+<li id="r-jin">Jin H, Li M, Jeong E, Castro-Martinez F, Zuker CS. <em>A body-brain circuit that regulates body inflammatory responses.</em> Nature. 2024;630(8017):695&ndash;703. <a href="https://doi.org/10.1038/s41586-024-07469-y">DOI</a></li>
+<li id="r-zhao">Zhao Q, Yu CD, Wang R, et al. <em>A multidimensional coding architecture of the vagal interoceptive system.</em> Nature. 2022;603(7903):878&ndash;884. <a href="https://doi.org/10.1038/s41586-022-04515-5">DOI</a></li>
+<li id="r-trank">Tränkner D, Hahne N, Sugino K, Hoon MA, Zuker C. <em>Population of sensory neurons essential for asthmatic hyperreactivity of inflamed airways.</em> Proc Natl Acad Sci USA. 2014;111(31):11515&ndash;11520. <a href="https://doi.org/10.1073/pnas.1411032111">DOI</a></li>
+<li id="r-herc">Herculano-Houzel S, Mota B, Lent R. <em>Cellular scaling rules for rodent brains.</em> Proc Natl Acad Sci USA. 2006;103(32):12138&ndash;12143. <a href="https://doi.org/10.1073/pnas.0604911103">DOI</a></li>
+<li id="r-branch">Branchfield K, Nantie L, Verheyden JM, Sui P, Wienhold MD, Sun X. <em>Pulmonary neuroendocrine cells function as airway sensors to control lung immune response.</em> Science. 2016;351(6274):707&ndash;710. <a href="https://doi.org/10.1126/science.aad7969">DOI</a></li>
+<li id="r-renier">Renier N, Wu Z, Simon DJ, Yang J, Ariel P, Tessier-Lavigne M. <em>iDISCO: a simple, rapid method to immunolabel large tissue samples for volume imaging.</em> Cell. 2014;159(4):896&ndash;910. <a href="https://doi.org/10.1016/j.cell.2014.10.010">DOI</a></li>
+<li id="r-allen">Wang Q, Ding SL, Li Y, et al. <em>The Allen Mouse Brain Common Coordinate Framework: a 3D reference atlas.</em> Cell. 2020;181(4):936&ndash;953.e20. <a href="https://doi.org/10.1016/j.cell.2020.04.007">DOI</a></li>
+<li id="r-gcamp">Chen TW, Wardill TJ, Sun Y, et al. <em>Ultrasensitive fluorescent proteins for imaging neuronal activity.</em> Nature. 2013;499(7458):295&ndash;300. <a href="https://doi.org/10.1038/nature12354">DOI</a></li>
+<li id="r-jun">Jun JJ, Steinmetz NA, Siegle JH, et al. <em>Fully integrated silicon probes for high-density recording of neural activity.</em> Nature. 2017;551(7679):232&ndash;236. <a href="https://doi.org/10.1038/nature24636">DOI</a></li>
+<li id="r-opto">Boyden ES, Zhang F, Bamberg E, Nagel G, Deisseroth K. <em>Millisecond-timescale, genetically targeted optical control of neural activity.</em> Nat Neurosci. 2005;8(9):1263&ndash;1268. <a href="https://doi.org/10.1038/nn1525">DOI</a></li>
+<li id="r-dreadd">Armbruster BN, Li X, Pausch MH, Herlitze S, Roth BL. <em>Evolving the lock to fit the key to create a family of G protein-coupled receptors potently activated by an inert ligand.</em> Proc Natl Acad Sci USA. 2007;104(12):5163&ndash;5168. <a href="https://doi.org/10.1073/pnas.0700293104">DOI</a></li>
+<li id="r-mazzone">Mazzone SB, Undem BJ. <em>Vagal afferent innervation of the airways in health and disease.</em> Physiol Rev. 2016;96(3):975&ndash;1024. <a href="https://doi.org/10.1152/physrev.00039.2015">DOI</a></li>
+<li id="r-borovikova">Borovikova LV, Ivanova S, Zhang M, et al. <em>Vagus nerve stimulation attenuates the systemic inflammatory response to endotoxin.</em> Nature. 2000;405(6785):458&ndash;462. <a href="https://doi.org/10.1038/35013070">DOI</a></li>
+<li id="r-rosasballina">Rosas-Ballina M, Olofsson PS, Ochani M, et al. <em>Acetylcholine-synthesizing T cells relay neural signals in a vagus nerve circuit.</em> Science. 2011;334(6052):98&ndash;101. <a href="https://doi.org/10.1126/science.1209985">DOI</a></li>
+<li id="r-wickersham">Wickersham IR, Lyon DC, Barnard RJO, et al. <em>Monosynaptic restriction of transsynaptic tracing from single, genetically targeted neurons.</em> Neuron. 2007;53(5):639&ndash;647. <a href="https://doi.org/10.1016/j.neuron.2007.01.033">DOI</a></li>
+<li id="r-chung">Chung K, Wallace J, Kim SY, et al. <em>Structural and molecular interrogation of intact biological systems (CLARITY).</em> Nature. 2013;497(7449):332&ndash;337. <a href="https://doi.org/10.1038/nature12107">DOI</a></li>
+<li id="r-gunaydin">Gunaydin LA, Grosenick L, Finkelstein JC, et al. <em>Natural neural projection dynamics underlying social behavior (fiber photometry).</em> Cell. 2014;157(7):1535&ndash;1551. <a href="https://doi.org/10.1016/j.cell.2014.05.017">DOI</a></li>
+<li id="r-ghosh">Ghosh KK, Burns LD, Cocker ED, et al. <em>Miniaturized integration of a fluorescence microscope.</em> Nat Methods. 2011;8(10):871&ndash;878. <a href="https://doi.org/10.1038/nmeth.1694">DOI</a></li>
+<li id="r-changO2">Chang AJ, Ortega FE, Riegler J, Madison DV, Krasnow MA. <em>Oxygen regulation of breathing through an olfactory receptor activated by lactate.</em> Nature. 2015;527(7577):240&ndash;244. <a href="https://doi.org/10.1038/nature15721">DOI</a></li>
+<li id="r-tracey">Tracey KJ. <em>The inflammatory reflex.</em> Nature. 2002;420(6917):853&ndash;859. <a href="https://doi.org/10.1038/nature01321">DOI</a></li>
+<li id="r-canning">Canning BJ. <em>Reflex regulation of airway smooth muscle tone.</em> J Appl Physiol. 2006;101(3):971&ndash;985. <a href="https://doi.org/10.1152/japplphysiol.00313.2006">DOI</a></li>
+<li id="r-veiga">Veiga-Fernandes H, Mucida D. <em>Neuro-immune interactions at barrier surfaces.</em> Cell. 2016;165(4):801&ndash;811. <a href="https://doi.org/10.1016/j.cell.2016.04.041">DOI</a></li>
+<li id="r-smith">Smith JC, Ellenberger HH, Ballanyi K, Richter DW, Feldman JL. <em>Pre-Bötzinger complex: a brainstem region that may generate respiratory rhythm in mammals.</em> Science. 1991;254(5032):726&ndash;729. <a href="https://doi.org/10.1126/science.1683005">DOI</a></li>
+<li id="r-bin">Bin NR, Prescott SL, Horio N, Wang Y, Chiu IM, Liberles SD. <em>An airway-to-brain sensory pathway mediates influenza-induced sickness.</em> Nature. 2023;615(7953):660&ndash;667. <a href="https://doi.org/10.1038/s41586-023-05796-0">DOI</a></li>
+</ol>
+
+<hr>
+<p style="font-size:.85rem;opacity:.7">A detailed introduction. It still simplifies real biology; where a claim rests on specific mouse studies, the primary reference is given. Textbook-level physiology is stated without individual citation. Known limits and species differences are flagged in the text.</p>
+
+</body>
+</html>
