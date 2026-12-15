@@ -178,7 +178,13 @@ Vagal and DRG sensory neurons are **pseudounipolar**: in the body, one stem axon
    - **Physiology:** compartment-restricted calcium imaging or local electrophysiology.
 6. **Controls:** swap A/B sides (rule out geometry bias); device-geometry/nutrient controls matter — Dixon 2019 showed small layout changes alter nutrient transport and neuron health, so validate your specific design. [DOI](https://doi.org/10.1016/j.neulet.2019.03.025)
 
-## M-D. The in vivo / ex vivo equivalent — "how do they do it in vivo"
+### Has anyone used these chips to study transcription or protein polarity?
+Yes — but only in the **soma-vs-axon** (one-axon) form, never the two-axonal-fields comparison.
+- **Transcription/mRNA:** Taylor 2005 showed polarized mRNA (Syp in axons, not Camk2a). [DOI](https://doi.org/10.1038/nmeth777) Taylor 2009 purified mRNA from pure CNS axons (>300 transcripts; uninjured vs regenerating). [DOI](https://doi.org/10.1523/JNEUROSCI.6130-08.2009) **Axon-seq** (Nijssen 2018) coupled the chip to RNA-seq: axonal transcriptome is distinct from soma (3,500–5,000 vs >15,000 transcripts), axons carry transcription-factor mRNAs, and it flagged **soma contamination** as the key pitfall. [DOI](https://doi.org/10.1016/j.stemcr.2018.11.005)
+- **Protein polarity:** the device was built to collect pure axonal fractions for biochemistry (Park 2006, [DOI](https://doi.org/10.1038/nprot.2006.316)); dynamic-SILAC proteomics in such chips has measured axon-specific synthesis and soma↔axon exchange (human iPSC neurons; not re-verified here).
+- **Still unclaimed:** applying these transcription/protein readouts to **branch A vs branch B** of the same neuron instead of soma vs axon. Carry over the contamination controls, doubled.
+
+## M-D. The in vivo / ex vivo equivalent — orientation
 
 You cannot physically separate a neuron's two branches in a living animal. Instead the field manipulates **each terminal field separately** and reads out centrally or at the soma:
 
@@ -189,6 +195,42 @@ You cannot physically separate a neuron's two branches in a living animal. Inste
 5. **Ex vivo "nerve-in-a-dish" (closest analog to your chip).** Keep the ganglion with its native peripheral nerve branch(es) and central branch in an organ bath with **separately perfused compartments** (classic for aortic/vagal baroreceptor and gut–nodose preparations). This preserves the real peripheral/central branches that dissociation destroys, and lets you bathe each branch in different solutions — the in-vivo-faithful version of your 3-chamber idea.
 
 **Bottom line on your idea:** the 3-chamber chip is a strong, buildable tool to test the *mechanism* of branch-specific biology (local, cue-driven specialization), and compartment-specific treatment has a clear precedent (Taylor 2005; Zahavi 2015). Its weakness for sensory neurons is that dissociation erases true peripheral/central branch identity — so pair it with an **ex vivo native-branch prep** and **in vivo terminal-field manipulation** to claim organ-branch specificity.
+
+## M-E. Studying branch-specific transcription and protein IN VIVO — 20-year methods review
+
+**Key point: in vivo you cannot physically isolate a neuron's two branches, so branch specificity comes from three combined moves — (1) genetically/anatomically restrict the tool to the right neurons, (2) collect each terminal field separately (organ tissue vs brainstem), (3) read transcription or protein from each. All enabling methods are <20 years old.**
+
+### Toolkit by what it reads
+
+| Readout | Method | Landmark | What it gives |
+|---|---|---|---|
+| Transcription (cell-type) | TRAP / RiboTag — HA-tagged ribosomes, Cre-dependent, IP ribosome-bound mRNA | Sanz 2009 (RiboTag) [DOI](https://doi.org/10.1073/pnas.0907143106) | Translatome in intact tissue |
+| Transcription (by branch) | axon-TRAP-RiboTag — microdissect axon/terminal field, IP there | Shigeoka 2016 (retinal axon terminals in vivo) [DOI](https://doi.org/10.1016/j.cell.2016.05.029) | **Compartment translatome in vivo** — direct analog of the chip |
+| Transcription (by organ) | Projection-seq — retrograde organ barcoding + scRNA-seq | Zhao 2022 [DOI](https://doi.org/10.1038/s41586-022-04515-5) | Which transcriptome ↔ which organ projection (soma-level) |
+| Transcription (spatial) | RNAscope / smFISH / spatial-omics on organ terminals, ganglion, NTS | Zhao 2022 (calcium-imaging-guided spatial transcriptomics + RNAscope HiPlex) [DOI](https://doi.org/10.1038/s41586-022-04515-5) | mRNA location in situ, no dissection |
+| Protein (by compartment) | In vivo proximity labeling — TurboID/BioID/APEX, incl. cell-surface & Split-TurboID; biotinylate local proteins, dissect field, streptavidin-MS | iBioID in vivo: Spence/Uezu 2019 [DOI](https://doi.org/10.1038/s41467-019-08288-w); surface & Split-TurboID: Takano & Soderling 2021 [DOI](https://doi.org/10.1016/j.neures.2021.05.002) | **Terminal proteome incl. surface proteins** — fits the "surface protein A vs B" question |
+| Compartment translatome (peripheral vs central) | TRAP by branch in sensory neurons | Segal lab 2025 (preprint) [DOI](https://doi.org/10.1101/2025.02.28.640799) | Peripheral- vs central-branch programs |
+| Function | In vivo ganglion GCaMP while stimulating one organ; NTS two-photon imaging | Williams 2016 [DOI](https://doi.org/10.1016/j.cell.2016.05.011); Ran 2022 [DOI](https://doi.org/10.1038/s41586-022-05139-5) | Whether the two branches respond to different organ stimuli |
+| Branch-selective targeting | Organ-restricted retrograde AAV × Cre (intersectional) | Bassi 2022 [DOI](https://doi.org/10.1002/cne.25398) | Restricts any tool above to the right neurons |
+
+### The concrete in vivo experiment (analog of the 3-chamber chip)
+1. **Target** the neurons: organ-restricted retrograde AAV into organ A and organ B, or an intersectional Cre.
+2. **Transcription:** cross in RiboTag; microdissect the peripheral terminal field in organ A, in organ B, and the central NTS terminal; IP ribosome-bound mRNA from each (axon-TRAP proven in vivo by Shigeoka 2016).
+3. **Protein:** express surface-TurboID / Split-TurboID in the same neurons; biotinylate; dissect each terminal field; streptavidin pulldown + MS → surface proteome per branch.
+4. **In situ confirm:** RNAscope / spatial-omics on organ-A terminal, organ-B terminal, and ganglion.
+5. **Function:** in vivo ganglion GCaMP while stimulating organ A vs B, to tie molecules to firing.
+
+### 20-year arc of the enabling methods
+- **2008–2009:** TRAP / RiboTag → first in vivo cell-type translatomes (Sanz 2009).
+- **2016:** Shigeoka extends TRAP to the axon → first compartment translatome in a live mammal.
+- **2016–2019:** in vivo proximity proteomics matures (iBioID; Spence/Uezu 2019).
+- **2020–2022:** organ-resolved in vivo profiling (Projection-seq, Zhao 2022); cell-surface / Split-TurboID in vivo (Takano 2021); NTS in vivo imaging (Ran 2022); spatial transcriptomics routine.
+- **2023–2026:** peripheral-vs-central compartment translatome of sensory neurons (Segal lab).
+
+### Honest limits in vivo
+- **Population-level, not single-neuron:** TRAP and proximity labeling read all targeted terminals in that tissue; pair with sparse labeling for single-cell resolution.
+- **Branch identity:** the clean in vivo split is **peripheral (organ) vs central (NTS)**, easy to separate by tissue. A neuron reaching **two organs** has two peripheral collaterals — dissect organ-A vs organ-B tissue, but yields are low (sparse terminals in a large organ).
+- **Contamination** between the dissected field and surrounding cells is the main artifact (the same purity problem as the chip) — always run non-targeted controls.
 
 ---
 
@@ -272,5 +314,11 @@ Ranking is the usable message: **gut (mostly stomach) > lung > esophagus ≫ hea
 48. Moya-Alvarado et al. 2024, *Bio-protocol* (compartmentalized culture protocol). [DOI](https://doi.org/10.21769/BioProtoc.4911)
 49. Wang et al. 2020, *Front Microbiol* (compartmentalized DRG culture review). [DOI](https://doi.org/10.3389/fmicb.2020.01470)
 50. Vitzthum et al. 2010, *Integr Biol* (soma vs neurite compartment physiology). [DOI](https://doi.org/10.1039/b918440f)
+51. Taylor et al. 2009, *J Neurosci* (axonal mRNA in CNS axons via microfluidic chip). [DOI](https://doi.org/10.1523/JNEUROSCI.6130-08.2009)
+52. Nijssen et al. 2018, *Stem Cell Reports* (Axon-seq: axonal transcriptome via microfluidics). [DOI](https://doi.org/10.1016/j.stemcr.2018.11.005)
+53. Sanz et al. 2009, *PNAS* (RiboTag). [DOI](https://doi.org/10.1073/pnas.0907143106)
+54. Shigeoka et al. 2016, *Cell* (axon-TRAP-RiboTag, in vivo axonal translatome). [DOI](https://doi.org/10.1016/j.cell.2016.05.029)
+55. Spence, Uezu et al. 2019, *Nat Commun* (in vivo iBioID synaptic proteome). [DOI](https://doi.org/10.1038/s41467-019-08288-w)
+56. Takano & Soderling 2021, *Neurosci Res* (in vivo cell-surface / Split-TurboID proximity labeling). [DOI](https://doi.org/10.1016/j.neures.2021.05.002)
 
 *Attribution: content drawn from articles retrieved via PubMed; cite PubMed and the DOIs when reusing.*
